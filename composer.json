@@ -25,9 +25,6 @@
         "league/factory-muffin-faker": "^3.0@dev",
         "phpunit/phpunit": "^9.6.34"
     },
-    "replace": {
-        "zizaco/factory-muff": "self.version"
-    },
     "suggest": {
         "doctrine/orm": "Factory Muffin supports doctrine through the repository store.",
         "illuminate/database": "Factory Muffin supports eloquent through the model store.",
