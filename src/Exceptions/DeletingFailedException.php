@@ -30,15 +30,15 @@ class DeletingFailedException extends Exception
     /**
      * The array of caught exceptions.
      *
-     * @var \Exception[]
+     * @var Exception[]
      */
     private array $exceptions;
 
     /**
      * Create a new deleting failed exception instance.
      *
-     * @param \Exception[] $exceptions The caught exceptions.
-     * @param string|null  $message    The exception message.
+     * @param Exception[] $exceptions The caught exceptions.
+     * @param string|null $message    The exception message.
      *
      * @return void
      */
@@ -57,11 +57,6 @@ class DeletingFailedException extends Exception
 
     /**
      * Get the plural form of a word if required by the "count".
-     *
-     * @param string $word
-     * @param int    $count
-     *
-     * @return string
      */
     private function plural(string $word, int $count): string
     {
@@ -75,7 +70,7 @@ class DeletingFailedException extends Exception
     /**
      * Get the array of caught exceptions.
      *
-     * @return \Exception[]
+     * @return Exception[]
      */
     public function getExceptions(): array
     {

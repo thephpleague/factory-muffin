@@ -33,29 +33,25 @@ class FactoryMuffin
     /**
      * The array of model definitions.
      *
-     * @var \League\FactoryMuffin\Definition[]
+     * @var Definition[]
      */
     private array $definitions = [];
 
     /**
      * The store instance.
-     *
-     * @var \League\FactoryMuffin\Stores\StoreInterface
      */
     protected StoreInterface $store;
 
     /**
      * The generator factory instance.
-     *
-     * @var \League\FactoryMuffin\Generators\GeneratorFactory
      */
     protected GeneratorFactory $factory;
 
     /**
      * Create a new factory muffin instance.
      *
-     * @param \League\FactoryMuffin\Stores\StoreInterface|null       $store   The store instance.
-     * @param \League\FactoryMuffin\Generators\GeneratorFactory|null $factory The generator factory instance.
+     * @param StoreInterface|null   $store   The store instance.
+     * @param GeneratorFactory|null $factory The generator factory instance.
      *
      * @return void
      */
@@ -83,7 +79,7 @@ class FactoryMuffin
 
         $method = $save ? 'create' : 'instance';
 
-        for ($i = 0; $i < $times; $i++) {
+        for ($i = 0; $i < $times; ++$i) {
             $seeds[] = $this->{$method}($name, $attr);
         }
 
@@ -95,8 +91,6 @@ class FactoryMuffin
      *
      * @param string $name The model definition name.
      * @param array  $attr The model attributes.
-     *
-     * @return object
      */
     public function create(string $name, array $attr = []): object
     {
@@ -116,8 +110,6 @@ class FactoryMuffin
      *
      * @param object $model The model instance.
      * @param string $name  The model definition name.
-     *
-     * @return bool
      */
     protected function triggerCallback(object $model, string $name): bool
     {
@@ -138,8 +130,6 @@ class FactoryMuffin
      * @param string $name The model definition name.
      * @param array  $attr The model attributes.
      * @param bool   $save Are we saving, or just creating an instance?
-     *
-     * @return object
      */
     protected function make(string $name, array $attr, bool $save): object
     {
@@ -166,9 +156,7 @@ class FactoryMuffin
      * @param string        $class The model class name.
      * @param callable|null $maker The maker callable.
      *
-     * @throws \League\FactoryMuffin\Exceptions\ModelNotFoundException
-     *
-     * @return object
+     * @throws ModelNotFoundException
      */
     protected function makeClass(string $class, ?callable $maker = null): object
     {
@@ -187,8 +175,6 @@ class FactoryMuffin
      * Is the object saved or will be saved?
      *
      * @param object $model The model instance.
-     *
-     * @return bool
      */
     public function isPendingOrSaved(object $model): bool
     {
@@ -197,8 +183,6 @@ class FactoryMuffin
 
     /**
      * Delete all the saved models.
-     *
-     * @return \League\FactoryMuffin\FactoryMuffin
      */
     public function deleteSaved(): self
     {
@@ -214,8 +198,6 @@ class FactoryMuffin
      *
      * @param string $name The model definition name.
      * @param array  $attr The model attributes.
-     *
-     * @return object
      */
     public function instance(string $name, array $attr = []): object
     {
@@ -232,8 +214,6 @@ class FactoryMuffin
      * @param object        $model  The model instance.
      * @param array         $attr   The model attributes.
      * @param callable|null $setter The setter callable.
-     *
-     * @return void
      */
     protected function generate(object $model, array $attr = [], ?callable $setter = null): void
     {
@@ -260,7 +240,7 @@ class FactoryMuffin
     /**
      * Get all defined model definitions.
      *
-     * @return \League\FactoryMuffin\Definition[]
+     * @return Definition[]
      */
     public function getDefinitions(): array
     {
@@ -272,9 +252,7 @@ class FactoryMuffin
      *
      * @param string $name The model definition name.
      *
-     * @throws \League\FactoryMuffin\Exceptions\DefinitionNotFoundException
-     *
-     * @return \League\FactoryMuffin\Definition
+     * @throws DefinitionNotFoundException
      */
     public function getDefinition(string $name): Definition
     {
@@ -293,9 +271,7 @@ class FactoryMuffin
      *
      * @param string $name The model definition name.
      *
-     * @throws \League\FactoryMuffin\Exceptions\DefinitionAlreadyDefinedException
-     *
-     * @return \League\FactoryMuffin\Definition
+     * @throws DefinitionAlreadyDefinedException
      */
     public function define(string $name): Definition
     {
@@ -323,9 +299,7 @@ class FactoryMuffin
      *
      * @param string|string[] $paths The directory path(s) to load.
      *
-     * @throws \League\FactoryMuffin\Exceptions\DirectoryNotFoundException
-     *
-     * @return \League\FactoryMuffin\FactoryMuffin
+     * @throws DirectoryNotFoundException
      */
     public function loadFactories($paths): self
     {
@@ -353,8 +327,6 @@ class FactoryMuffin
      * Each required file will have this instance available as "$fm".
      *
      * @param string $path The directory path to load.
-     *
-     * @return void
      */
     private function loadDirectory(string $path): void
     {
@@ -380,8 +352,6 @@ class FactoryMuffin
      * Transforms a string to camel case (e.g. first_name -> firstName).
      *
      * @param string $str String in underscore format.
-     *
-     * @return string
      */
     public static function camelize(string $str): string
     {

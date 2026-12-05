@@ -25,9 +25,9 @@ class GeneratorFactory
     /**
      * Automatically generate the attribute we want.
      *
-     * @param mixed                               $kind          The kind of attribute.
-     * @param object                              $model         The model instance.
-     * @param \League\FactoryMuffin\FactoryMuffin $factoryMuffin The factory muffin instance.
+     * @param mixed         $kind          The kind of attribute.
+     * @param object        $model         The model instance.
+     * @param FactoryMuffin $factoryMuffin The factory muffin instance.
      *
      * @return mixed
      */
@@ -45,11 +45,9 @@ class GeneratorFactory
     /**
      * Automatically make the generator class we need.
      *
-     * @param mixed                               $kind          The kind of attribute.
-     * @param object                              $model         The model instance.
-     * @param \League\FactoryMuffin\FactoryMuffin $factoryMuffin The factory muffin instance.
-     *
-     * @return \League\FactoryMuffin\Generators\GeneratorInterface|null
+     * @param mixed         $kind          The kind of attribute.
+     * @param object        $model         The model instance.
+     * @param FactoryMuffin $factoryMuffin The factory muffin instance.
      */
     public function make($kind, object $model, FactoryMuffin $factoryMuffin): ?GeneratorInterface
     {

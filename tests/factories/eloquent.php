@@ -15,11 +15,11 @@ declare(strict_types=1);
 use League\FactoryMuffin\Faker\Facade as Faker;
 
 $fm->define('User')->setDefinitions([
-    'name'   => Faker::firstNameMale(),
-    'email'  => Faker::email(),
+    'name' => Faker::firstNameMale(),
+    'email' => Faker::email(),
 ]);
 
 $fm->define('Cat')->setDefinitions([
-    'name'    => Faker::firstNameFemale(),
+    'name' => Faker::firstNameFemale(),
     'user_id' => Faker::numberBetween(1, 5),
 ]);

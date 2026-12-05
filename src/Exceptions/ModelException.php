@@ -26,8 +26,6 @@ class ModelException extends Exception
 {
     /**
      * The model class name.
-     *
-     * @var string
      */
     private string $modelClass;
 
@@ -48,8 +46,6 @@ class ModelException extends Exception
 
     /**
      * Get the model class name.
-     *
-     * @return string
      */
     public function getModelClass(): string
     {

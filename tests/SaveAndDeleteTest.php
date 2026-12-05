@@ -347,7 +347,6 @@ class ModelWithValidationErrorsStub
 
     public function save()
     {
-        //
     }
 
     public function delete()
@@ -362,7 +361,6 @@ class ModelWithBadValidationErrorsStub
 
     public function save()
     {
-        //
     }
 
     public function delete()
@@ -374,13 +372,12 @@ class ModelWithBadValidationErrorsStub
 class ModelWithNestedValidationErrorsStub
 {
     public $validationErrors = [
-        'name'  => ['Name is required', 'Name is too short!'],
+        'name' => ['Name is required', 'Name is too short!'],
         'email' => [null, 'Email is invalid'],
     ];
 
     public function save()
     {
-        //
     }
 
     public function delete()
@@ -395,7 +392,7 @@ class ModelWithTrackedSaves
 
     public function save()
     {
-        $this->saveCounter++;
+        ++$this->saveCounter;
 
         return true;
     }

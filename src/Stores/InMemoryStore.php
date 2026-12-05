@@ -15,8 +15,6 @@ class InMemoryStore extends AbstractStore
      * Save our object to the db, and keep track of it.
      *
      * @param object $model The model instance.
-     *
-     * @return bool
      */
     protected function save(object $model): bool
     {
@@ -27,8 +25,6 @@ class InMemoryStore extends AbstractStore
      * Delete our object from the db.
      *
      * @param object $model The model instance.
-     *
-     * @return bool
      */
     protected function delete(object $model): bool
     {

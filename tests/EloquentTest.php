@@ -25,9 +25,9 @@ class EloquentTest extends AbstractTestCase
         $db = new DB();
 
         $db->addConnection([
-            'driver'   => 'sqlite',
+            'driver' => 'sqlite',
             'database' => ':memory:',
-            'prefix'   => '',
+            'prefix' => '',
         ]);
 
         $db->setAsGlobal();

@@ -25,8 +25,6 @@ interface StoreInterface
      * @param object $model The model instance.
      *
      * @throws \League\FactoryMuffin\Exceptions\SaveFailedException
-     *
-     * @return void
      */
     public function persist(object $model): void;
 
@@ -41,8 +39,6 @@ interface StoreInterface
      * Mark a model as waiting to be saved.
      *
      * @param object $model The model instance.
-     *
-     * @return void
      */
     public function markPending(object $model): void;
 
@@ -50,8 +46,6 @@ interface StoreInterface
      * Is the model waiting to be saved?
      *
      * @param object $model The model instance.
-     *
-     * @return bool
      */
     public function isPending(object $model): bool;
 
@@ -66,8 +60,6 @@ interface StoreInterface
      * Mark a model as saved.
      *
      * @param object $model The model instance.
-     *
-     * @return void
      */
     public function markSaved(object $model): void;
 
@@ -75,8 +67,6 @@ interface StoreInterface
      * Is the model saved?
      *
      * @param object $model The model instance.
-     *
-     * @return bool
      */
     public function isSaved(object $model): bool;
 
@@ -84,8 +74,6 @@ interface StoreInterface
      * Delete all the saved models.
      *
      * @throws \League\FactoryMuffin\Exceptions\DeletingFailedException
-     *
-     * @return void
      */
     public function deleteSaved(): void;
 }

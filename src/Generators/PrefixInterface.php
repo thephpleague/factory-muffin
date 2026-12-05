@@ -11,8 +11,6 @@ interface PrefixInterface
 {
     /**
      * Get the generator prefix.
-     *
-     * @return string
      */
     public static function getPrefix(): string;
 }
