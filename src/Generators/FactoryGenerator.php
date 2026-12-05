@@ -75,8 +75,6 @@ class FactoryGenerator extends EntityGenerator
                 return $model->$property;
             }
         }
-
-        return null;
     }
 
     /**

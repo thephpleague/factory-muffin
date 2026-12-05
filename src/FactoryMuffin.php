@@ -381,7 +381,7 @@ class FactoryMuffin
      */
     public static function camelize(string $str): string
     {
-        return preg_replace_callback('/_([a-z0-9])/', function ($c) {
+        return preg_replace_callback('/_([a-z0-9])/', function (array $c): string {
             return strtoupper($c[1]);
         }, $str);
     }

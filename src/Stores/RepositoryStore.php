@@ -41,7 +41,7 @@ class RepositoryStore extends AbstractStore implements StoreInterface
      * @param object      $storage
      * @param string|null $saveMethod
      * @param string|null $deleteMethod
-     * @param string|null $deleteMethod
+     * @param string|null $flushMethod
      *
      * @return void
      */

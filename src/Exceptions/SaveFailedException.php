@@ -75,7 +75,7 @@ class SaveFailedException extends ModelException
         if (is_array($errors)) {
             $formatted = [];
 
-            array_walk_recursive($errors, function ($error) use (&$formatted) {
+            array_walk_recursive($errors, function ($error) use (&$formatted): void {
                 $formatted[] = self::formatError($error);
             });
 
