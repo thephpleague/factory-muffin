@@ -234,6 +234,7 @@ class SaveAndDeleteTest extends AbstractTestCase
         } catch (DeletingFailedException $e) {
             $exceptions = $e->getExceptions();
             $this->assertSame('We encountered 2 problems while trying to delete the saved models.', $e->getMessage());
+            $this->assertSame($exceptions[0], $e->getPrevious());
             $this->assertSame('OH NOES!', $exceptions[0]->getMessage());
             $this->assertSame("The delete method 'delete' was not found on the model: '$model'.", $exceptions[1]->getMessage());
             $this->assertSame($model, $exceptions[1]->getModelClass());

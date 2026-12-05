@@ -52,7 +52,7 @@ class DeletingFailedException extends Exception
             $message = "We encountered $count $problems while trying to delete the saved models.";
         }
 
-        parent::__construct($message);
+        parent::__construct($message, 0, reset($exceptions) ?: null);
     }
 
     /**
