@@ -24,7 +24,7 @@ class FactoryMuffinTest extends AbstractTestCase
     public function testDefaultingToFaker()
     {
         $obj = static::$fm->instance('FakerDefaultingModelStub');
-        $this->assertTrue(is_array($obj->card));
+        $this->assertIsArray($obj->card);
         $this->assertArrayHasKey('type', $obj->card);
         $this->assertArrayHasKey('number', $obj->card);
         $this->assertArrayHasKey('name', $obj->card);
@@ -59,7 +59,7 @@ class FactoryMuffinTest extends AbstractTestCase
     {
         $obj = static::$fm->instance('MainModelStub');
 
-        $this->assertTrue(is_bool($obj->boolean), "Asserting {$obj->boolean} is a boolean");
+        $this->assertIsBool($obj->boolean, "Asserting {$obj->boolean} is a boolean");
     }
 
     public function testFakerDefaultLatitude()
@@ -80,7 +80,7 @@ class FactoryMuffinTest extends AbstractTestCase
 
     public function testShouldThrowDefinitionNotFoundException()
     {
-        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DefinitionNotFoundException');
+        $this->expectException(DefinitionNotFoundException::class);
 
         try {
             static::$fm->instance($model = 'ModelWithNoFactoryClassStub');

@@ -29,9 +29,9 @@ class DefinitionTest extends AbstractTestCase
         $user = static::$fm->create('UserModelStub');
 
         $this->assertInstanceOf('UserModelStub', $user);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_bool($user->active));
-        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertIsString($user->name);
+        $this->assertIsBool($user->active);
+        $this->assertStringContainsString('@', $user->email);
     }
 
     public function testGetDefinitions()
@@ -96,13 +96,13 @@ class DefinitionTest extends AbstractTestCase
 
         $this->assertInstanceOf('UserModelStub', $user);
         $this->assertSame('foo', $user->test);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_string($user->fullName));
+        $this->assertIsString($user->name);
+        $this->assertIsString($user->fullName);
         $this->assertNotEquals('name', $user->fullName);
-        $this->assertTrue(is_bool($user->active));
-        $this->assertTrue(is_int($user->age));
+        $this->assertIsBool($user->active);
+        $this->assertIsInt($user->age);
         $this->assertTrue($user->age >= 18 && $user->age <= 35);
-        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertStringContainsString('@', $user->email);
     }
 
     public function testDefineWithReplacementGeneratorsOverwrite()
@@ -111,16 +111,16 @@ class DefinitionTest extends AbstractTestCase
             'age' => Faker::numberBetween(50, 50),
         ]);
         $this->assertInstanceOf('UserModelStub', $user);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_bool($user->active));
-        $this->assertNotFalse(strpos($user->email, '@'));
-        $this->assertTrue(is_int($user->age));
+        $this->assertIsString($user->name);
+        $this->assertIsBool($user->active);
+        $this->assertStringContainsString('@', $user->email);
+        $this->assertIsInt($user->age);
         $this->assertSame(50, $user->age);
     }
 
     public function testModelNotFound()
     {
-        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\ModelNotFoundException');
+        $this->expectException(ModelNotFoundException::class);
 
         try {
             static::$fm->create($model = 'NotAClass');
@@ -138,11 +138,11 @@ class DefinitionTest extends AbstractTestCase
 
         $this->assertInstanceOf('UserModelStub', $user);
         $this->assertSame('foo', $user->test);
-        $this->assertTrue(is_string($user->address));
+        $this->assertIsString($user->address);
         $this->assertNotEquals('address', $user->address);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_bool($user->active));
-        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertIsString($user->name);
+        $this->assertIsBool($user->active);
+        $this->assertStringContainsString('@', $user->email);
     }
 
     public function testGroupDefineOverwrite()
@@ -151,10 +151,10 @@ class DefinitionTest extends AbstractTestCase
 
         $this->assertInstanceOf('UserModelStub', $user);
         $this->assertSame('foo', $user->test);
-        $this->assertTrue(is_string($user->address));
-        $this->assertTrue(is_string($user->name));
+        $this->assertIsString($user->address);
+        $this->assertIsString($user->name);
         $this->assertSame('custom', $user->active);
-        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertStringContainsString('@', $user->email);
     }
 
     public function testGroupDefineWithReplacementGeneratorsOverwrite()
@@ -163,10 +163,10 @@ class DefinitionTest extends AbstractTestCase
             'age' => Faker::numberBetween(50, 50),
         ]);
         $this->assertInstanceOf('UserModelStub', $user);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_bool($user->active));
-        $this->assertNotFalse(strpos($user->email, '@'));
-        $this->assertTrue(is_int($user->age));
+        $this->assertIsString($user->name);
+        $this->assertIsBool($user->active);
+        $this->assertStringContainsString('@', $user->email);
+        $this->assertIsInt($user->age);
         $this->assertSame(50, $user->age);
     }
 
@@ -184,9 +184,9 @@ class DefinitionTest extends AbstractTestCase
 
         $this->assertInstanceOf('UserModelStub', $user);
         $this->assertSame('bar', $user->test);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_bool($user->active));
-        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertIsString($user->name);
+        $this->assertIsBool($user->active);
+        $this->assertStringContainsString('@', $user->email);
     }
 
     public function testGroupClearAttributes()
@@ -202,7 +202,7 @@ class DefinitionTest extends AbstractTestCase
 
     public function testShouldThrowExceptionWhenLoadingANonExistentGroup()
     {
-        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DefinitionNotFoundException');
+        $this->expectException(DefinitionNotFoundException::class);
 
         try {
             static::$fm->create($model = 'error:UserModelStub');
@@ -216,7 +216,7 @@ class DefinitionTest extends AbstractTestCase
 
     public function testGroupDefineNoBaseModel()
     {
-        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DefinitionNotFoundException');
+        $this->expectException(DefinitionNotFoundException::class);
 
         try {
             static::$fm->define('foo:DogModelStub')->setDefinitions([
@@ -233,7 +233,7 @@ class DefinitionTest extends AbstractTestCase
 
     public function testCannotDefineAgain()
     {
-        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DefinitionAlreadyDefinedException');
+        $this->expectException(DefinitionAlreadyDefinedException::class);
 
         try {
             static::$fm->define('UserModelStub');
@@ -250,9 +250,9 @@ class DefinitionTest extends AbstractTestCase
         $user = static::$fm->create('UserModelStub');
 
         $this->assertInstanceOf('UserModelStub', $user);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_bool($user->active));
-        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertIsString($user->name);
+        $this->assertIsBool($user->active);
+        $this->assertStringContainsString('@', $user->email);
     }
 
     public function testSeed()
@@ -267,7 +267,8 @@ class DefinitionTest extends AbstractTestCase
 
     public function testSeedWithSaving()
     {
-        $this->expectExceptionMuffin('RuntimeException', 'Cannot save user model.');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Cannot save user model.');
 
         $users = static::$fm->seed(2, 'CrashingUserModelStub', [], true);
 
@@ -292,9 +293,9 @@ class DefinitionTest extends AbstractTestCase
         $user = static::$fm->instance('UserModelStub');
 
         $this->assertInstanceOf('UserModelStub', $user);
-        $this->assertTrue(is_string($user->name));
-        $this->assertTrue(is_bool($user->active));
-        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertIsString($user->name);
+        $this->assertIsBool($user->active);
+        $this->assertStringContainsString('@', $user->email);
     }
 
     public function testInstanceCallback()
@@ -325,7 +326,7 @@ class DefinitionTest extends AbstractTestCase
 
     public function testShouldThrowExceptionWhenLoadingANonExistentDirectory()
     {
-        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DirectoryNotFoundException');
+        $this->expectException(DirectoryNotFoundException::class);
 
         try {
             static::$fm->loadFactories($path = __DIR__.'/thisdirectorydoesntexist');
