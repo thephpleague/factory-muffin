@@ -29,10 +29,7 @@ class DoctrineTest extends AbstractTestCase
 
     protected static $em;
 
-    /**
-     * @beforeClass
-     */
-    public static function setUpFactories()
+    public static function setUpBeforeClass(): void
     {
         $dbParams = [
             'driver'   => 'pdo_sqlite',
@@ -71,10 +68,7 @@ class DoctrineTest extends AbstractTestCase
         static::$fm->seed(50, self::CAT_ENTITY);
     }
 
-    /**
-     * @afterClass
-     */
-    public static function tearDownFactories()
+    public static function tearDownAfterClass(): void
     {
         static::$fm->deleteSaved();
         static::$fm = new FactoryMuffin();
@@ -113,8 +107,8 @@ class DoctrineTest extends AbstractTestCase
 
         $this->assertGreaterThan(1, strlen($user->getName()));
         $this->assertGreaterThan(5, strlen($user->getEmail()));
-        $this->assertNotFalse(strpos($user->getEmail(), '@'));
-        $this->assertNotFalse(strpos($user->getEmail(), '.'));
+        $this->assertStringContainsString('@', $user->getEmail());
+        $this->assertStringContainsString('.', $user->getEmail());
     }
 
     public function testCatProperties()
@@ -137,7 +131,7 @@ class DoctrineTest extends AbstractTestCase
         $cat = self::$fm->create(self::CAT_ENTITY);
         $user = $cat->getUser();
         $this->assertInstanceOf(self::USER_ENTITY, $user);
-        static::tearDownFactories();
+        static::tearDownAfterClass();
         $users = static::$em->getRepository(self::USER_ENTITY)->findAll();
         $this->assertCount(0, $users);
     }
