@@ -31,7 +31,7 @@ $fm->define('FakerDefaultingModelStub')->setDefinitions([
     'email'         => Faker::email(),
     'content'       => Faker::text(),
     'card'          => Faker::creditCardDetails(),
-    'image'         => Faker::imageUrl(400, 600),
+    'url'           => Faker::url(),
     'unique_text'   => Faker::unique()->text(),
     'optional_text' => Faker::optional()->text(),
 ]);
