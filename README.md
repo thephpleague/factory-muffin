@@ -64,9 +64,9 @@ You may optionally specify a callback to be executed on model creation/instantia
 
 ### Generators
 
-#### Callable
+#### Closure
 
-The callable generator can be used if you want a more custom solution. Whatever you return from your closure, or valid callable, will be set as the attribute. The closure/callable will be called with the same parameters as creation/instantiation callbacks described above: an instance of your model as the first parameter (to give you even more flexibility to modify it as you wish) and a boolean indicating if the model is being persisted to the database. In the following examples, we will go through using a closure, or callable, and then how to use faker to generate attributes.
+The closure generator can be used if you want a more custom solution. Whatever you return from your closure will be set as the attribute. The closure will be called with the same parameters as creation/instantiation callbacks described above: an instance of your model as the first parameter (to give you even more flexibility to modify it as you wish) and a boolean indicating if the model is being persisted to the database. Only closures are called: a string, array or object that happens to be callable is treated like any other value. In the following examples, we will go through using a closure, and then how to use faker to generate attributes.
 
 ##### Example 1
 
@@ -89,7 +89,7 @@ $fm->define('MyModel')->setDefinitions([
 This will set the `foo` attribute to whatever calling `MyModel::exampleMethod($object, $saved)` returns.
 ```php
 $fm->define('MyModel')->setDefinitions([
-    'foo' => 'MyModel::exampleMethod',
+    'foo' => Closure::fromCallable('MyModel::exampleMethod'),
 ]);
 ```
 
@@ -231,7 +231,7 @@ $fm->define('Message')->setDefinitions([
     'message'      => Faker::text(),
     'phone_number' => Faker::randomNumber(8),
     'created'      => Faker::date('Ymd h:s'),
-    'slug'         => 'Message::makeSlug',
+    'slug'         => Closure::fromCallable('Message::makeSlug'),
 ])->setCallback(function ($object, $saved) {
     // we're taking advantage of the callback functionality here
     $object->message .= '!';
@@ -241,7 +241,7 @@ $fm->define('User')->setDefinitions([
     'username' => Faker::firstNameMale(),
     'email'    => Faker::email(),
     'avatar'   => Faker::imageUrl(400, 600),
-    'greeting' => 'RandomGreeting::get',
+    'greeting' => Closure::fromCallable('RandomGreeting::get'),
     'four'     => function() {
         return 2 + 2;
     },

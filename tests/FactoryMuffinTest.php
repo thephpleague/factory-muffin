@@ -47,7 +47,9 @@ class FactoryMuffinTest extends AbstractTestCase
 
     public function testShouldMakeSimpleCalls()
     {
-        $obj = static::$fm->instance('ComplexModelStub');
+        $obj = static::$fm->instance('ComplexModelStub', [
+            'future' => Closure::fromCallable('ComplexModelStub::fortyDaysFromNow'),
+        ]);
 
         $expected = gmdate('Y-m-d', strtotime('+40 days'));
 
@@ -95,13 +97,39 @@ class FactoryMuffinTest extends AbstractTestCase
     {
         $obj = static::$fm->instance('MainModelStub');
         $this->assertSame('just a string', $obj->text_closure);
+        $this->assertSame('just a string', $obj->static_func);
+        $this->assertSame(static::$fm, $obj->this_closure);
     }
 
-    public function testShouldNotCallRelativeCallables()
+    public function testShouldKeepStaticVariablesInClosures()
+    {
+        $objs = static::$fm->seed(3, 'CounterModelStub', [], false);
+        $this->assertSame(1, $objs[0]->count);
+        $this->assertSame(2, $objs[1]->count);
+        $this->assertSame(3, $objs[2]->count);
+    }
+
+    public function testShouldNotCallStringsOrArrays()
     {
         $obj = static::$fm->instance('MainModelStub');
         $this->assertSame('static::text', $obj->text_static);
         $this->assertSame(['static', 'text'], $obj->array_static);
+        $this->assertSame('date', $obj->text_func);
+        $this->assertSame('ComplexModelStub::fortyDaysFromNow', $obj->text_method);
+        $this->assertSame(['ComplexModelStub', 'fortyDaysFromNow'], $obj->array_method);
+    }
+
+    public function testShouldNotCallInvokableObjects()
+    {
+        $invokable = new class() {
+            public function __invoke()
+            {
+                return 'just a string';
+            }
+        };
+
+        $obj = static::$fm->instance('MainModelStub', ['invokable' => $invokable]);
+        $this->assertSame($invokable, $obj->invokable);
     }
 
     public function testCanCreateFromStaticMethod()
@@ -162,6 +190,12 @@ class MainModelStub
 
 #[\AllowDynamicProperties]
 class FakerDefaultingModelStub extends MainModelStub
+{
+    //
+}
+
+#[\AllowDynamicProperties]
+class CounterModelStub
 {
     //
 }

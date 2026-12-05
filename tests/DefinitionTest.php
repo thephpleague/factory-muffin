@@ -37,7 +37,7 @@ class DefinitionTest extends AbstractTestCase
     {
         $definitions = static::$fm->getDefinitions();
 
-        $this->assertCount(42, $definitions);
+        $this->assertCount(43, $definitions);
     }
 
     public function testBasicDefinitionFunctions()
@@ -337,15 +337,15 @@ class DefinitionTest extends AbstractTestCase
         }
     }
 
-    public function testFactoryIsBoundToClosure()
+    public function testFactoryIsNotBoundToClosure()
     {
         $obj = static::$fm->instance('UserModelStub', [
             'profile' => function () {
-                return $this->instance('ProfileModelStub');
+                return $this;
             },
         ]);
 
-        $this->assertInstanceOf('ProfileModelStub', $obj->profile);
+        $this->assertSame($this, $obj->profile);
     }
 
     public function testCustomMaker()
