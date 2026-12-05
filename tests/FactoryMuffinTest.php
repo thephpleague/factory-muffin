@@ -24,7 +24,7 @@ class FactoryMuffinTest extends AbstractTestCase
     public function testDefaultingToFaker()
     {
         $obj = static::$fm->instance('FakerDefaultingModelStub');
-        $this->assertInternalType('array', $obj->card);
+        $this->assertTrue(is_array($obj->card));
         $this->assertArrayHasKey('type', $obj->card);
         $this->assertArrayHasKey('number', $obj->card);
         $this->assertArrayHasKey('name', $obj->card);
@@ -63,7 +63,7 @@ class FactoryMuffinTest extends AbstractTestCase
     {
         $obj = static::$fm->instance('MainModelStub');
 
-        $this->assertInternalType('boolean', $obj->boolean, "Asserting {$obj->boolean} is a boolean");
+        $this->assertTrue(is_bool($obj->boolean), "Asserting {$obj->boolean} is a boolean");
     }
 
     public function testFakerDefaultLatitude()
@@ -82,11 +82,10 @@ class FactoryMuffinTest extends AbstractTestCase
         $this->assertLessThanOrEqual(180, $obj->lon);
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\DefinitionNotFoundException
-     */
     public function testShouldThrowDefinitionNotFoundException()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DefinitionNotFoundException');
+
         try {
             static::$fm->instance($model = 'ModelWithNoFactoryClassStub');
         } catch (DefinitionNotFoundException $e) {
@@ -137,6 +136,7 @@ class FactoryMuffinTest extends AbstractTestCase
     }
 }
 
+#[\AllowDynamicProperties]
 class MainModelStub
 {
     public function save()
@@ -152,11 +152,13 @@ class MainModelStub
     }
 }
 
+#[\AllowDynamicProperties]
 class FakerDefaultingModelStub extends MainModelStub
 {
     //
 }
 
+#[\AllowDynamicProperties]
 class ComplexModelStub
 {
     public static function fortyDaysFromNow()
@@ -178,6 +180,7 @@ class ModelWithNoFactoryClassStub
     }
 }
 
+#[\AllowDynamicProperties]
 class IdTestModelStub
 {
     public function save()
@@ -230,6 +233,7 @@ class IdTestModelNullStub
     }
 }
 
+#[\AllowDynamicProperties]
 class ModelWithStaticMethodFactory
 {
     public function save()

@@ -24,14 +24,20 @@ abstract class AbstractTestCase extends TestCase
 {
     protected static $fm;
 
-    public static function setupBeforeClass()
+    /**
+     * @beforeClass
+     */
+    public static function setUpFactories()
     {
         static::$fm = new FactoryMuffin();
         static::$fm->loadFactories(__DIR__.'/factories');
         Faker::setLocale('en_GB');
     }
 
-    public static function tearDownAfterClass()
+    /**
+     * @afterClass
+     */
+    public static function tearDownFactories()
     {
         static::$fm->deleteSaved();
         static::$fm = new FactoryMuffin();
@@ -39,7 +45,19 @@ abstract class AbstractTestCase extends TestCase
 
     protected function reload()
     {
-        static::tearDownAfterClass();
-        static::setupBeforeClass();
+        static::tearDownFactories();
+        static::setUpFactories();
+    }
+
+    protected function expectExceptionMuffin($exception, $message = null)
+    {
+        if (method_exists($this, 'setExpectedException')) {
+            $this->setExpectedException($exception, $message);
+        } else {
+            $this->expectException($exception);
+            if ($message !== null) {
+                $this->expectExceptionMessage($message);
+            }
+        }
     }
 }
