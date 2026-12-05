@@ -102,6 +102,13 @@ class FactoryMuffinTest extends AbstractTestCase
         $this->assertSame('just a string', $obj->text_closure);
     }
 
+    public function testShouldNotCallRelativeCallables()
+    {
+        $obj = static::$fm->instance('MainModelStub');
+        $this->assertSame('static::text', $obj->text_static);
+        $this->assertSame(['static', 'text'], $obj->array_static);
+    }
+
     public function testCanCreateFromStaticMethod()
     {
         $obj = static::$fm->instance('ModelWithStaticMethodFactory');

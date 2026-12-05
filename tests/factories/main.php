@@ -47,6 +47,8 @@ $fm->define('MainModelStub')->setDefinitions([
     'text_100'     => Faker::text(),
     'text'         => Faker::text(),
     'text_actual'  => 'sneakyString',
+    'text_static'  => 'static::text',
+    'array_static' => ['static', 'text'],
     'boolean'      => Faker::boolean(),
     'lat'          => Faker::latitude(),
     'lon'          => Faker::longitude(),
