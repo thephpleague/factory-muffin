@@ -9,30 +9,7 @@ Welcome to the upgrade guide for Factory Muffin. We've tried to cover all change
 
 ### Introduction
 
-Factory Muffin 3.0 has many changes and improvements. Unfortunately, we were not able to provide complete documentation here, but would accept pull requests to improve our upgrading docs.
-
-### Faker Support Changed
-
-Our integration with faker has been totally re-written, and has been moved to a new repo, [Factory Muffin Faker](https://github.com/thephpleague/factory-muffin-faker).
-
-### Deleting Saved Models
-
-We are now deleting saved models in the reverse order they were saved to ensure relationships behave correctly.
-
-### Exceptions
-
-The exceptions have been cleaned up, and reviewed since 2.0.
-
-### Installing This Version
-
-In your composer.json, add:
-```json
-{
-    "require-dev": {
-        "league/factory-muffin": "3.0.*"
-    }
-}
-```
+Factory Muffin 3.0 has many changes and improvements, and some breaking changes. The facade is gone, model definitions are now objects, saving and deleting is now handled by stores, and our faker integration has moved to its own package.
 
 ### No More Facade, No More Statics
 
@@ -82,6 +59,58 @@ Now becomes:
     ]);
 
 Be aware that the `$fm` variable is available in your factory definition files and refers to the same instance of `FactoryMuffin` from which you called the `loadFactories` method. Really it is just an alias of `$this` from inside the instance.
+
+Calling the `define` function for a definition that already exists will now throw a `League\FactoryMuffin\Exceptions\DefinitionAlreadyDefinedException` rather than replacing it. You may call the `getDefinition` function if you want to modify an existing definition.
+
+### Creation/Instantiation Callbacks
+
+Callbacks are no longer passed as the third parameter to the `define` function. You should use the `setCallback` function instead, like this: `$fm->define('MyModel')->setCallback(function ($object, $saved) {})`.
+
+### Faker Support Changed
+
+Our integration with faker has been totally re-written, and has been moved to a new repo, [Factory Muffin Faker](https://github.com/thephpleague/factory-muffin-faker). The generic generator is gone, so instead of using `email`, `unique:email`, or `randomNumber|8`, you should now use `Faker::email()`, `Faker::unique()->email()`, or `Faker::randomNumber(8)`, where `Faker` is the `League\FactoryMuffin\Faker\Facade` class. The `setFakerLocale` and `getFaker` functions have moved there too, and are now called `setLocale` and `getGenerator`.
+
+### Generator Changes
+
+The call and closure generators have been replaced by the callable generator. Instead of using `call|exampleMethod`, you may now use any valid callable, such as `MyModel::exampleMethod`, and it will be called with the same parameters as a closure. The factory generator has not changed, and there is a new entity generator, used like `entity|Foo`, which returns the generated model itself rather than its id.
+
+### Additional Customisation
+
+The `setCustomMaker` function has been replaced by the `setMaker` function on each definition, so you may now call `$fm->define('MyModel')->setMaker(function ($class) { return new $class('example'); })`.
+
+The `setCustomSetter` function has been removed. We will now call a public setter function on your model if one exists, so the `foo_bar` attribute will be set using the `setFooBar` function if your model has one.
+
+The `setSaveMethod`, `setDeleteMethod`, `setCustomSaver`, and `setCustomDeleter` functions have been replaced by stores. You may pass different save and delete function names to the constructor of the `League\FactoryMuffin\Stores\ModelStore`, use the `League\FactoryMuffin\Stores\RepositoryStore`, or write your own store, and then pass it as the first parameter when creating your `FactoryMuffin` instance.
+
+### Changes To The Saving Process
+
+The `pending`, `isPending`, `saved`, and `isSaved` functions have moved to the store. The `isPendingOrSaved` function has not moved.
+
+### Deleting Saved Models
+
+We are now deleting saved models in the reverse order they were saved to ensure relationships behave correctly.
+
+### Exceptions
+
+The exceptions have been cleaned up, and reviewed since 2.0. The `NoDefinedFactoryException` is now called the `DefinitionNotFoundException`, and we have added the `DefinitionException`, `DefinitionAlreadyDefinedException`, and `FlushMethodNotFoundException`.
+
+### Other BC Breaks
+
+The `attributesFor`, `generateAttr`, and `reset` functions have been removed.
+
+We now require php 5.4.0 as a minimum version. This is an increase on our previous requirement of php 5.3.3.
+
+### Installing This Version
+
+In your composer.json, add:
+```json
+{
+    "require-dev": {
+        "league/factory-muffin": "3.0.*"
+    }
+}
+```
+
 
 ## Upgrading from 2.0.x to 2.1.x
 
