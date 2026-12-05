@@ -33,9 +33,9 @@ class SaveFailedException extends ModelException
     /**
      * Create a new save failed exception instance.
      *
-     * @param string               $class   The model class name.
-     * @param string|string[]|null $errors  The validation errors.
-     * @param string|null          $message The exception message.
+     * @param string            $class   The model class name.
+     * @param string|array|null $errors  The validation errors.
+     * @param string|null       $message The exception message.
      *
      * @return void
      */
@@ -62,7 +62,7 @@ class SaveFailedException extends ModelException
      * We're stripping any trailing whitespace, and ensuring they end in a
      * punctuation character. If null is passed, then null is returned also.
      *
-     * @param string|string[]|null $errors
+     * @param string|array|null $errors
      *
      * @return string|null
      */
@@ -73,11 +73,13 @@ class SaveFailedException extends ModelException
         }
 
         if (is_array($errors)) {
-            $errors = array_map(function ($error) {
-                return self::formatError($error);
-            }, $errors);
+            $formatted = [];
 
-            return implode(' ', $errors);
+            array_walk_recursive($errors, function ($error) use (&$formatted) {
+                $formatted[] = self::formatError($error);
+            });
+
+            return implode(' ', array_filter($formatted)) ?: null;
         }
 
         return self::formatError($errors);
@@ -86,15 +88,15 @@ class SaveFailedException extends ModelException
     /**
      * Format the given error.
      *
-     * @param string $error
+     * @param string|null $error
      *
      * @return string
      */
     private static function formatError($error)
     {
-        $error = trim($error);
+        $error = trim((string) $error);
 
-        if (in_array(substr($error, -1), ['.', '!', '?'], true)) {
+        if ($error === '' || in_array(substr($error, -1), ['.', '!', '?'], true)) {
             return $error;
         }
 

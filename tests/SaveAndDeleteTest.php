@@ -210,6 +210,21 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
+    public function testShouldThrowExceptionWithNestedValidationErrors()
+    {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\SaveFailedException');
+
+        try {
+            static::$fm->create($model = 'ModelWithNestedValidationErrorsStub');
+        } catch (SaveFailedException $e) {
+            $this->assertSame("Name is required. Name is too short! Email is invalid. We could not save the model: '$model'.", $e->getMessage());
+            $this->assertSame($model, $e->getModelClass());
+            $this->assertSame('Name is required. Name is too short! Email is invalid.', $e->getValidationErrors());
+
+            throw $e;
+        }
+    }
+
     public function testShouldThrowMultipleDeletionExceptions()
     {
         $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DeletingFailedException');
@@ -333,6 +348,24 @@ class ModelWithValidationErrorsStub
 class ModelWithBadValidationErrorsStub
 {
     public $validationErrors = 'Oh noes';
+
+    public function save()
+    {
+        //
+    }
+
+    public function delete()
+    {
+        return true;
+    }
+}
+
+class ModelWithNestedValidationErrorsStub
+{
+    public $validationErrors = [
+        'name'  => ['Name is required', 'Name is too short!'],
+        'email' => [null, 'Email is invalid'],
+    ];
 
     public function save()
     {
