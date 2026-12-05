@@ -122,6 +122,12 @@ class FactoryMuffinTest extends AbstractTestCase
         $this->assertSame('Jack Sparrow', $obj->getName());
     }
 
+    public function testSetAttributeWithIntegerKey()
+    {
+        $obj = static::$fm->instance('MainModelStub', [0 => 'foo']);
+        $this->assertSame('foo', $obj->{0});
+    }
+
     public function testCanDetectNonPublicSetters()
     {
         $obj = static::$fm->instance('SetterTestModelWithNonPublicSetter');
