@@ -5,6 +5,68 @@ Upgrading
 Welcome to the upgrade guide for Factory Muffin. We've tried to cover all changes from 1.4 through to the current release. If we've missed anything, feel free to create an issue, or send a pull request. From 2.0, we are following the PSR-2 coding standard, and semantic versioning, so there will be no BC breaks until a major release other than essential fixes, and any changes will be documented here.
 
 
+## Upgrading from 3.3.x to 4.0.x
+
+### Introduction
+
+Factory Muffin 4.0 has a small number of breaking changes. Only closures are now called to generate attributes, our code now has native type declarations and strict types, and definitions may now have a custom setter.
+
+### Generator Changes
+
+The callable generator has been replaced by the closure generator. Only closures are called now, so strings and arrays that php considers callable, such as `date` or `MyModel::exampleMethod`, are set on your model like any other value. If you were relying on them being called, you should wrap them using `Closure::fromCallable`.
+
+For example, in 3.x:
+
+    $fm->define('MyModel')->setDefinitions([
+        'foo' => 'MyModel::exampleMethod',
+    ]);
+
+Now becomes:
+
+    $fm->define('MyModel')->setDefinitions([
+        'foo' => Closure::fromCallable('MyModel::exampleMethod'),
+    ]);
+
+Closures are no longer bound to the `FactoryMuffin` instance before they are called, so static closures now work, and static variables inside closures keep their values between calls. Inside files loaded by the `loadFactories` function, `$this` still refers to the `FactoryMuffin` instance, but closures written elsewhere now keep their own `$this`.
+
+The `CallableGenerator` class is now called the `ClosureGenerator`.
+
+### Additional Customisation
+
+You may now call `$fm->define('MyModel')->setSetter(function ($object, $name, $value) {})` in order to register a closure to customise the attribute setting.
+
+### Type Declarations
+
+We now declare parameter, return, and property types wherever php 7.4 allows us to. If you have written your own store or generator, or have extended one of our classes, you will need to declare matching types. Details of the changes are listed below:
+* The `StoreInterface` functions now declare return types. These are `void` for `persist`, `markPending`, `markSaved`, and `deleteSaved`, `array` for `pending` and `saved`, and `bool` for `isPending` and `isSaved`.
+* The `save` and `delete` functions on the `AbstractStore` now declare a `bool` return type, so they must return an actual boolean.
+* The `getPrefix` function on the `PrefixInterface` now declares a `string` return type.
+* Our protected properties now declare types, such as `array` for `$methods` on the `AbstractStore`, so must be redeclared with the same type.
+
+### Strict Types
+
+All our files now declare strict types, so php will no longer convert the values we pass to your code. If your models have typed setter functions or typed properties, your definitions must generate exactly the right type. For example, `setAge(int $age)` used to accept `'25'`, and will now throw a `TypeError`. The same applies to the parameters of your callbacks and closures.
+
+### Other BC Breaks
+
+The protected `generate` function on the `FactoryMuffin` class now accepts the setter as a third parameter.
+
+We no longer replace the `zizaco/factory-muff` package in our composer.json.
+
+We now require php 7.4.0 as a minimum version. This is an increase on our previous requirement of php 5.4.0.
+
+### Installing This Version
+
+In your composer.json, add:
+```json
+{
+    "require-dev": {
+        "league/factory-muffin": "4.0.*"
+    }
+}
+```
+
+
 ## Upgrading from 2.1.x to 3.0.x
 
 ### Introduction

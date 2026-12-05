@@ -54,7 +54,7 @@ You can also define multiple different model definitions for your models. You ca
 
 The `define` function will throw a `League\FactoryMuffin\Exceptions\DefinitionAlreadyDefinedException` if you try to define the same definition twice. You may call the `getDefinition` function if you want to modify an existing definition.
 
-We have provided a nifty way for you to do this in your tests. PHPUnit provides a `setupBeforeClass` function. Within that function you can call `$fm->loadFactories(__DIR__ . '/factories');`, and it will include all files in the factories folder. Within those PHP files, you can put your definitions (all your code that calls the define function).
+We have provided a nifty way for you to do this in your tests. PHPUnit provides a `setUpBeforeClass` function. Within that function you can call `$fm->loadFactories(__DIR__ . '/factories');`, and it will include all files in the factories folder. Within those PHP files, you can put your definitions (all your code that calls the define function).
  
 The `loadFactories` function will recurse through all sub-folders of the path you specify when searching for factory files, except for hidden folders (i.e. starting with a .) which will be ignored. It will also throw a `League\FactoryMuffin\Exceptions\DirectoryNotFoundException` exception if the factories directory you specify is not found. 
 
@@ -130,11 +130,11 @@ $fm->define('MyModel')->addDefinition('name', Faker::unique()->firstNameFemale()
 
 ##### Example 6
 
-This will set the `profile_pic` attribute to a random image url of dimensions 400 by 400. Because we've called the `optional` method first, not all the generated models will have an image url set; sometimes we will return null.
+This will set the `website` attribute to a random url. Because we've called the `optional` method first, not all the generated models will have a url set; sometimes we will return null.
 ```php
 use League\FactoryMuffin\Faker\Facade as Faker;
 
-$fm->define('MyModel')->addDefinition('profile_pic', Faker::optional()->imageUrl(400, 400));
+$fm->define('MyModel')->addDefinition('website', Faker::optional()->url());
 ```
 
 ##### More
@@ -217,7 +217,7 @@ Saving and deleting is handled by a store, which you may pass as the first param
 * The `RepositoryStore` calls the `persist`, `remove`, and `flush` functions on the object you pass to its constructor, such as a Doctrine entity manager. Again, you may pass different function names to its constructor.
 * The `InMemoryStore` does not persist your models anywhere.
 
-If none of these are suitable, you may write your own store by extending the `AbstractStore` and implementing the `StoreInterface`.
+If none of these are suitable, you may write your own store by extending the `AbstractStore`, or by implementing the `StoreInterface` yourself.
 
 ### Real Examples
 
@@ -242,9 +242,9 @@ $fm->define('Message')->setDefinitions([
 $fm->define('User')->setDefinitions([
     'username' => Faker::firstNameMale(),
     'email'    => Faker::email(),
-    'avatar'   => Faker::imageUrl(400, 600),
+    'website'  => Faker::url(),
     'greeting' => Closure::fromCallable('RandomGreeting::get'),
-    'four'     => function() {
+    'four'     => function () {
         return 2 + 2;
     },
 ]);
@@ -254,13 +254,15 @@ You can then use these factories in your tests:
 ```php
 # tests/TestUserModel.php
 
+use League\FactoryMuffin\FactoryMuffin;
 use League\FactoryMuffin\Faker\Facade as Faker;
+use PHPUnit\Framework\TestCase;
 
-class TestUserModel extends PHPUnit_Framework_TestCase
+class TestUserModel extends TestCase
 {
     protected static $fm;
 
-    public static function setupBeforeClass()
+    public static function setUpBeforeClass(): void
     {
         // create a new factory muffin instance
         static::$fm = new FactoryMuffin();
@@ -272,7 +274,7 @@ class TestUserModel extends PHPUnit_Framework_TestCase
         static::$fm->loadFactories(__DIR__.'/factories');
 
         // you can optionally set the faker locale
-        Faker::setLocale('en_EN');
+        Faker::setLocale('en_GB');
     }
 
     public function testSampleFactory()
@@ -282,7 +284,7 @@ class TestUserModel extends PHPUnit_Framework_TestCase
         $this->assertInstanceOf('User', $message->user);
     }
 
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
         static::$fm->deleteSaved();
     }
