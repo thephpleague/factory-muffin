@@ -20,7 +20,10 @@ use Illuminate\Database\Eloquent\Model as Eloquent;
  */
 class EloquentTest extends AbstractTestCase
 {
-    public static function setupBeforeClass()
+    /**
+     * @beforeClass
+     */
+    public static function setUpFactories()
     {
         $db = new DB();
 
@@ -46,7 +49,7 @@ class EloquentTest extends AbstractTestCase
             $table->integer('user_id');
         });
 
-        parent::setupBeforeClass();
+        parent::setUpFactories();
 
         static::$fm->seed(5, 'User');
         static::$fm->seed(50, 'Cat');
@@ -83,8 +86,8 @@ class EloquentTest extends AbstractTestCase
 
         $this->assertGreaterThan(1, strlen($user->name));
         $this->assertGreaterThan(5, strlen($user->email));
-        $this->assertContains('@', $user->email);
-        $this->assertContains('.', $user->email);
+        $this->assertNotFalse(strpos($user->email, '@'));
+        $this->assertNotFalse(strpos($user->email, '.'));
         $this->assertInstanceOf('DateTime', $user->created_at);
         $this->assertInstanceOf('DateTime', $user->updated_at);
         $this->assertSame((string) $user->created_at, (string) $user->updated_at);

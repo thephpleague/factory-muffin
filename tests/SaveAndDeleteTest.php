@@ -34,7 +34,7 @@ class SaveAndDeleteTest extends AbstractTestCase
 
         $this->assertTrue($value->isSaved($obj));
         $this->assertTrue(is_numeric($obj->id));
-        $this->assertInternalType('array', $value->saved());
+        $this->assertTrue(is_array($value->saved()));
         $this->assertCount(1, $value->saved());
         $this->assertCount(0, $value->pending());
 
@@ -54,11 +54,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         $this->assertFalse($value->isSaved($obj));
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\SaveMethodNotFoundException
-     */
     public function testShouldThrowExceptionAfterSaveMethodRename()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\SaveMethodNotFoundException');
+
         static::$fm = new FactoryMuffin(new ModelStore('foo'));
         static::$fm->loadFactories(__DIR__.'/factories');
 
@@ -76,11 +75,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         $this->reload();
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\DeletingFailedException
-     */
     public function testShouldThrowExceptionAfterDeleteMethodRename()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DeletingFailedException');
+
         static::$fm = new FactoryMuffin(new ModelStore(null, 'bar'));
         static::$fm->loadFactories(__DIR__.'/factories');
 
@@ -102,11 +100,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         $this->reload();
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\SaveFailedException
-     */
     public function testShouldThrowExceptionOnModelSaveFailure()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\SaveFailedException');
+
         try {
             static::$fm->create($model = 'ModelThatFailsToSaveStub');
         } catch (SaveFailedException $e) {
@@ -118,11 +115,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\DeletingFailedException
-     */
     public function testShouldThrowExceptionOnModelDeleteFailure()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DeletingFailedException');
+
         try {
             static::$fm->create($model = 'ModelThatFailsToDeleteStub');
             static::$fm->deleteSaved();
@@ -135,11 +131,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\DeletingFailedException
-     */
     public function testShouldAlsoThrowExceptionOnModelDeleteFailure()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DeletingFailedException');
+
         try {
             static::$fm->create($model = 'ModelThatAlsoFailsToDeleteStub');
             static::$fm->deleteSaved();
@@ -152,11 +147,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\SaveMethodNotFoundException
-     */
     public function testShouldThrowExceptionWithoutSaveMethod()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\SaveMethodNotFoundException');
+
         try {
             static::$fm->create($model = 'ModelWithNoSaveMethodStub');
         } catch (SaveMethodNotFoundException $e) {
@@ -168,11 +162,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\DeletingFailedException
-     */
     public function testShouldThrowExceptionWithoutDeleteMethod()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DeletingFailedException');
+
         try {
             static::$fm->create($model = 'ModelWithNoDeleteMethodStub');
             static::$fm->deleteSaved();
@@ -187,11 +180,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\SaveFailedException
-     */
     public function testShouldThrowExceptionWithValidationErrors()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\SaveFailedException');
+
         try {
             static::$fm->create($model = 'ModelWithValidationErrorsStub');
         } catch (SaveFailedException $e) {
@@ -203,11 +195,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\SaveFailedException
-     */
     public function testShouldThrowExceptionWithBadValidationErrors()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\SaveFailedException');
+
         try {
             static::$fm->create($model = 'ModelWithBadValidationErrorsStub');
         } catch (SaveFailedException $e) {
@@ -219,11 +210,10 @@ class SaveAndDeleteTest extends AbstractTestCase
         }
     }
 
-    /**
-     * @expectedException \League\FactoryMuffin\Exceptions\DeletingFailedException
-     */
     public function testShouldThrowMultipleDeletionExceptions()
     {
+        $this->expectExceptionMuffin('League\FactoryMuffin\Exceptions\DeletingFailedException');
+
         try {
             static::$fm->create($model = 'ModelWithNoDeleteMethodStub');
             static::$fm->create('ModelThatAlsoFailsToDeleteStub');
@@ -235,7 +225,7 @@ class SaveAndDeleteTest extends AbstractTestCase
             $this->assertSame("The delete method 'delete' was not found on the model: '$model'.", $exceptions[1]->getMessage());
             $this->assertSame($model, $exceptions[1]->getModelClass());
             $this->assertSame('delete', $exceptions[1]->getMethodName());
-            $this->assertInternalType('array', $e->getExceptions());
+            $this->assertTrue(is_array($e->getExceptions()));
             $this->assertCount(2, $e->getExceptions());
 
             throw $e;
@@ -254,6 +244,7 @@ class SaveAndDeleteTest extends AbstractTestCase
     }
 }
 
+#[\AllowDynamicProperties]
 class ModelThatWillSaveStub
 {
     public function save()
