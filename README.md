@@ -1,4 +1,4 @@
-Factory Muffin 3.3
+Factory Muffin 4.0
 ==================
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/thephpleague/factory-muffin/tests.yml?label=Tests&style=flat-square)](https://github.com/thephpleague/factory-muffin/actions?query=workflow%3ATests)
@@ -15,21 +15,21 @@ It's basically a "[factory\_bot](https://github.com/thoughtbot/factory_bot)", si
 
 [PHP](https://php.net) 5.4-8.3 and [Composer](https://getcomposer.org) are required.
 
-In your composer.json, simply add `"league/factory-muffin": "^3.3"` to your `"require-dev"` section:
+In your composer.json, simply add `"league/factory-muffin": "^4.0"` to your `"require-dev"` section:
 ```json
 {
     "require-dev": {
-        "league/factory-muffin": "^3.3"
+        "league/factory-muffin": "^4.0"
     }
 }
 ```
 
-[Faker](https://github.com/FakerPHP/Faker) support is provided by [Factory Muffin Faker](https://github.com/thephpleague/factory-muffin-faker). If you want to enable faker support, then you need to add `"league/factory-muffin-faker": "^2.3"` too:
+[Faker](https://github.com/FakerPHP/Faker) support is provided by [Factory Muffin Faker](https://github.com/thephpleague/factory-muffin-faker). If you want to enable faker support, then you need to add `"league/factory-muffin-faker": "^3.0"` too:
 ```json
 {
     "require-dev": {
-        "league/factory-muffin": "^3.3",
-        "league/factory-muffin-faker": "^2.3"
+        "league/factory-muffin": "^4.0",
+        "league/factory-muffin-faker": "^3.0"
     }
 }
 ```
@@ -44,7 +44,7 @@ It maybe be useful for existing users to check out the [upgrade guide](UPGRADING
 
 ### Introduction
 
-This is the usage guide for Factory Muffin 3.0. Within this guide, you will see "the `xyz` function can be called". You should assume that these functions should be called on an instance of `League\FactoryMuffin\FactoryMuffin`; you should keep track of this instance yourself, and you can of course have multiple instances of this class for maximum flexibility. For simplicities sake, many of our examples include a `$fm` variable. This variable will actually be made available when files are required using the `loadFactories` function.
+This is the usage guide for Factory Muffin 4.0. Within this guide, you will see "the `xyz` function can be called". You should assume that these functions should be called on an instance of `League\FactoryMuffin\FactoryMuffin`; you should keep track of this instance yourself, and you can of course have multiple instances of this class for maximum flexibility. For simplicities sake, many of our examples include a `$fm` variable. This variable will actually be made available when files are required using the `loadFactories` function.
 
 ### Model Definitions
 
