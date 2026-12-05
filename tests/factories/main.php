@@ -62,6 +62,9 @@ $fm->define('ModelWithStaticMethodFactory')->setDefinitions([
     'data'   => function ($object, $saved) {
         return compact('object', 'saved');
     },
+    'static' => static function ($object, $saved) {
+        return compact('object', 'saved');
+    },
 ]);
 
 $fm->define('SetterTestModelWithSetter')->setDefinitions([

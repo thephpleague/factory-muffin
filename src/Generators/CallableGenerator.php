@@ -59,7 +59,18 @@ class CallableGenerator implements GeneratorInterface
     public function __construct(callable $kind, $model, FactoryMuffin $factoryMuffin)
     {
         if ($kind instanceof Closure) {
-            $kind = $kind->bindTo($factoryMuffin);
+            // static closures and closures of methods cannot be bound
+            set_error_handler(function () {
+                return true;
+            });
+
+            $bound = $kind->bindTo($factoryMuffin);
+
+            restore_error_handler();
+
+            if ($bound) {
+                $kind = $bound;
+            }
         }
 
         $this->kind = $kind;

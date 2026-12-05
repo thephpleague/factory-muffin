@@ -111,6 +111,14 @@ class FactoryMuffinTest extends AbstractTestCase
         $this->assertFalse($obj->data['saved']);
     }
 
+    public function testWithStaticClosure()
+    {
+        $obj = static::$fm->instance('ModelWithStaticMethodFactory');
+
+        $this->assertInstanceOf('ModelWithStaticMethodFactory', $obj->static['object']);
+        $this->assertFalse($obj->static['saved']);
+    }
+
     public function testSetAttributeUsingSetter()
     {
         $obj = static::$fm->instance('SetterTestModelWithSetter');
