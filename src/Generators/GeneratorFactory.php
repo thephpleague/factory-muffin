@@ -54,7 +54,7 @@ class GeneratorFactory
      */
     public function make($kind, $model, FactoryMuffin $factoryMuffin)
     {
-        if (is_callable($kind)) {
+        if (!self::isRelative($kind) && is_callable($kind)) {
             return new CallableGenerator($kind, $model, $factoryMuffin);
         }
 
@@ -65,5 +65,25 @@ class GeneratorFactory
         if (is_string($kind) && strpos($kind, FactoryGenerator::getPrefix()) === 0) {
             return new FactoryGenerator($kind, $model, $factoryMuffin);
         }
+    }
+
+    /**
+     * Is the given kind relative to the calling class?
+     *
+     * Checking if such a kind is callable is deprecated as of PHP 8.2.
+     *
+     * @param mixed $kind The kind of attribute.
+     *
+     * @return bool
+     */
+    private static function isRelative($kind)
+    {
+        if (is_array($kind)) {
+            $kind = reset($kind);
+        } elseif (is_string($kind)) {
+            $kind = strstr($kind, '::', true);
+        }
+
+        return is_string($kind) && in_array(strtolower($kind), ['self', 'static', 'parent'], true);
     }
 }
