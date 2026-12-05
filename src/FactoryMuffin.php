@@ -155,7 +155,7 @@ class FactoryMuffin
         $attributes = array_merge($this->getDefinition($name)->getDefinitions(), $attr);
 
         // Generate and save each attribute for the model
-        $this->generate($model, $attributes);
+        $this->generate($model, $attributes, $definition->getSetter());
 
         return $model;
     }
@@ -229,21 +229,28 @@ class FactoryMuffin
     /**
      * Generate and set the model attributes.
      *
-     * @param object $model The model instance.
-     * @param array  $attr  The model attributes.
+     * @param object        $model  The model instance.
+     * @param array         $attr   The model attributes.
+     * @param callable|null $setter The setter callable.
      *
      * @return void
      */
-    protected function generate(object $model, array $attr = []): void
+    protected function generate(object $model, array $attr = [], ?callable $setter = null): void
     {
         foreach ($attr as $key => $kind) {
             $value = $this->factory->generate($kind, $model, $this);
 
-            $setter = 'set'.ucfirst(static::camelize((string) $key));
+            if ($setter) {
+                $setter($model, (string) $key, $value);
+
+                continue;
+            }
+
+            $method = 'set'.ucfirst(static::camelize((string) $key));
 
             // check if there is a setter and use it instead
-            if (method_exists($model, $setter) && is_callable([$model, $setter])) {
-                $model->$setter($value);
+            if (method_exists($model, $method) && is_callable([$model, $method])) {
+                $model->$method($value);
             } else {
                 $model->$key = $value;
             }

@@ -74,3 +74,11 @@ $fm->define('group:CustomMakerStub')->setMaker(function ($class) {
 });
 
 $fm->define('clear:CustomMakerStub')->clearMaker();
+
+$fm->define('CustomSetterStub')->addDefinition('foo', 'qwerty')->setSetter(function ($obj, $name, $value) {
+    (function () use ($name, $value) {
+        $this->$name = $value;
+    })->call($obj);
+});
+
+$fm->define('clear:CustomSetterStub')->clearSetter();

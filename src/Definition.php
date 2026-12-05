@@ -41,6 +41,13 @@ final class Definition
     private $maker;
 
     /**
+     * The setter.
+     *
+     * @var callable|null
+     */
+    private $setter;
+
+    /**
      * The callback.
      *
      * @var callable|null
@@ -134,6 +141,42 @@ final class Definition
     public function getMaker(): ?callable
     {
         return $this->maker;
+    }
+
+    /**
+     * Set the setter.
+     *
+     * @param callable $setter The setter.
+     *
+     * @return \League\FactoryMuffin\Definition
+     */
+    public function setSetter(callable $setter): self
+    {
+        $this->setter = $setter;
+
+        return $this;
+    }
+
+    /**
+     * Clear the setter.
+     *
+     * @return \League\FactoryMuffin\Definition
+     */
+    public function clearSetter(): self
+    {
+        $this->setter = null;
+
+        return $this;
+    }
+
+    /**
+     * Get the setter.
+     *
+     * @return callable|null
+     */
+    public function getSetter(): ?callable
+    {
+        return $this->setter;
     }
 
     /**
