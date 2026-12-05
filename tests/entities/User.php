@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace League\FactoryMuffin\Test;
 
 use Doctrine\Common\Collections\ArrayCollection;
