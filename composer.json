@@ -47,6 +47,9 @@
         }
     },
     "config": {
+        "allow-plugins": {
+            "kylekatarnls/update-helper": false
+        },
         "audit": {
             "block-insecure": false
         },
