@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of Factory Muffin.
  *
@@ -118,6 +120,12 @@ class FactoryMuffinTest extends AbstractTestCase
     {
         $obj = static::$fm->instance('SetterTestModelWithSetter');
         $this->assertSame('Jack Sparrow', $obj->getName());
+    }
+
+    public function testSetAttributeWithIntegerKey()
+    {
+        $obj = static::$fm->instance('MainModelStub', [0 => 'foo']);
+        $this->assertSame('foo', $obj->{0});
     }
 
     public function testCanDetectNonPublicSetters()

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of Factory Muffin.
  *
@@ -242,7 +244,7 @@ class FactoryMuffin
         foreach ($attr as $key => $kind) {
             $value = $this->factory->generate($kind, $model, $this);
 
-            $setter = 'set'.ucfirst(static::camelize($key));
+            $setter = 'set'.ucfirst(static::camelize((string) $key));
 
             // check if there is a setter and use it instead
             if (method_exists($model, $setter) && is_callable([$model, $setter])) {
