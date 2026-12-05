@@ -16,8 +16,6 @@ namespace League\FactoryMuffin;
 
 /**
  * This is the model definition class.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 final class Definition
 {

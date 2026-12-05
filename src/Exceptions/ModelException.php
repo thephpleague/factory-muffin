@@ -21,8 +21,6 @@ use Exception;
  *
  * This exception is never directly thrown, but you may try to catch this
  * exception rather than the many other exceptions that extend this class.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class ModelException extends Exception
 {

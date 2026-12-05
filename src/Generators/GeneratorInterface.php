@@ -16,8 +16,6 @@ namespace League\FactoryMuffin\Generators;
 
 /**
  * This is the generator interface.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 interface GeneratorInterface
 {

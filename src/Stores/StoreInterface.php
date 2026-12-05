@@ -16,9 +16,6 @@ namespace League\FactoryMuffin\Stores;
 
 /**
  * This is the store interface.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
  */
 interface StoreInterface
 {

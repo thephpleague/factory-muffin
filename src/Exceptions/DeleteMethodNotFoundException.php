@@ -20,8 +20,6 @@ namespace League\FactoryMuffin\Exceptions;
  * This is thrown when the delete method of a model does not exist. This class
  * extends MethodNotFoundException and ModelException, so you may want to try
  * to catch one of those exceptions instead, if you want to be more general.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class DeleteMethodNotFoundException extends MethodNotFoundException
 {

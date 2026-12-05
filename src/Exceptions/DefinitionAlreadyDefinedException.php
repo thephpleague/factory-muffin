@@ -20,8 +20,6 @@ namespace League\FactoryMuffin\Exceptions;
  * This is thrown when you try register a model definition that has already
  * been defined. This class extends DefinitionException, so you may want to try
  * to catch that exception instead, if you want to be more general.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class DefinitionAlreadyDefinedException extends DefinitionException
 {

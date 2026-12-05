@@ -17,9 +17,6 @@ use League\FactoryMuffin\FactoryMuffin;
 
 /**
  * This is factory muffin test class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
  */
 class FactoryMuffinTest extends AbstractTestCase
 {

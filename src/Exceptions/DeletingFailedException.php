@@ -24,8 +24,6 @@ use Exception;
  * after we've attempted to delete all the saved models. You may access each
  * underlying exception, in the order they were thrown during the whole
  * process, by calling getExceptions to return an array of exceptions.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class DeletingFailedException extends Exception
 {

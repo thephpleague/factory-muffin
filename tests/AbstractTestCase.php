@@ -19,9 +19,6 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * This is abstract test case class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
  */
 abstract class AbstractTestCase extends TestCase
 {

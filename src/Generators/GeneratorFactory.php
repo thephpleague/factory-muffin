@@ -18,10 +18,6 @@ use League\FactoryMuffin\FactoryMuffin;
 
 /**
  * This is the generator factory class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
- * @author Michael Bodnarchuk <davert@codeception.com>
  */
 class GeneratorFactory
 {
