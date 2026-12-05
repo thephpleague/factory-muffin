@@ -177,8 +177,8 @@ final class Definition
      *
      * Note that we're appending to the original attribute definitions here.
      *
-     * @param string          $attribute  The attribute name.
-     * @param string|callable $definition The attribute definition.
+     * @param string $attribute  The attribute name.
+     * @param mixed  $definition The attribute definition.
      *
      * @return \League\FactoryMuffin\Definition
      */

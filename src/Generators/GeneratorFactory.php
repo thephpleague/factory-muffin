@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace League\FactoryMuffin\Generators;
 
+use Closure;
 use League\FactoryMuffin\FactoryMuffin;
 
 /**
@@ -24,7 +25,7 @@ class GeneratorFactory
     /**
      * Automatically generate the attribute we want.
      *
-     * @param string|callable                     $kind          The kind of attribute.
+     * @param mixed                               $kind          The kind of attribute.
      * @param object                              $model         The model instance.
      * @param \League\FactoryMuffin\FactoryMuffin $factoryMuffin The factory muffin instance.
      *
@@ -44,7 +45,7 @@ class GeneratorFactory
     /**
      * Automatically make the generator class we need.
      *
-     * @param string|callable                     $kind          The kind of attribute.
+     * @param mixed                               $kind          The kind of attribute.
      * @param object                              $model         The model instance.
      * @param \League\FactoryMuffin\FactoryMuffin $factoryMuffin The factory muffin instance.
      *
@@ -52,8 +53,8 @@ class GeneratorFactory
      */
     public function make($kind, object $model, FactoryMuffin $factoryMuffin): ?GeneratorInterface
     {
-        if (!self::isRelative($kind) && is_callable($kind)) {
-            return new CallableGenerator($kind, $model, $factoryMuffin);
+        if ($kind instanceof Closure) {
+            return new ClosureGenerator($kind, $model, $factoryMuffin);
         }
 
         if (is_string($kind) && strpos($kind, EntityGenerator::getPrefix()) === 0) {
@@ -65,25 +66,5 @@ class GeneratorFactory
         }
 
         return null;
-    }
-
-    /**
-     * Is the given kind relative to the calling class?
-     *
-     * Checking if such a kind is callable is deprecated as of PHP 8.2.
-     *
-     * @param mixed $kind The kind of attribute.
-     *
-     * @return bool
-     */
-    private static function isRelative($kind): bool
-    {
-        if (is_array($kind)) {
-            $kind = reset($kind);
-        } elseif (is_string($kind)) {
-            $kind = strstr($kind, '::', true);
-        }
-
-        return is_string($kind) && in_array(strtolower($kind), ['self', 'static', 'parent'], true);
     }
 }

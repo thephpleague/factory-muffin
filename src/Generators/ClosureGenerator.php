@@ -18,19 +18,19 @@ use Closure;
 use League\FactoryMuffin\FactoryMuffin;
 
 /**
- * This is the callable generator class.
+ * This is the closure generator class.
  *
- * The callable generator can be used if you want a more custom solution.
- * Whatever you return from the callable you write will be set as the attribute.
+ * The closure generator can be used if you want a more custom solution.
+ * Whatever you return from the closure you write will be set as the attribute.
  */
-class CallableGenerator implements GeneratorInterface
+class ClosureGenerator implements GeneratorInterface
 {
     /**
      * The kind of attribute that will be generated.
      *
-     * @var callable
+     * @var \Closure
      */
-    protected $kind;
+    protected Closure $kind;
 
     /**
      * The model instance.
@@ -47,20 +47,16 @@ class CallableGenerator implements GeneratorInterface
     protected FactoryMuffin $factoryMuffin;
 
     /**
-     * Create a new callable generator instance.
+     * Create a new closure generator instance.
      *
-     * @param callable                            $kind          The kind of attribute.
+     * @param \Closure                            $kind          The kind of attribute.
      * @param object                              $model         The model instance.
      * @param \League\FactoryMuffin\FactoryMuffin $factoryMuffin The factory muffin instance.
      *
      * @return void
      */
-    public function __construct(callable $kind, object $model, FactoryMuffin $factoryMuffin)
+    public function __construct(Closure $kind, object $model, FactoryMuffin $factoryMuffin)
     {
-        if ($kind instanceof Closure) {
-            $kind = $kind->bindTo($factoryMuffin);
-        }
-
         $this->kind = $kind;
         $this->model = $model;
         $this->factoryMuffin = $factoryMuffin;
@@ -69,7 +65,7 @@ class CallableGenerator implements GeneratorInterface
     /**
      * Generate, and return the attribute.
      *
-     * The value returned is the result of calling the callable.
+     * The value returned is the result of calling the closure.
      *
      * @return mixed
      */
