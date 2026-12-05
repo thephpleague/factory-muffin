@@ -6,30 +6,14 @@ namespace League\FactoryMuffin\Test;
 
 use Doctrine\Common\Collections\ArrayCollection;
 
-/**
- * @Entity
- * @Table(name="users")
- */
 class User
 {
-    /**
-     * @Id @Column(type="integer")
-     * @GeneratedValue
-     */
     private $id;
-    /**
-     * @Column(length=140)
-     */
+
     private $name;
 
-    /**
-     * @Column(length=140)
-     */
     private $email;
 
-    /**
-     * @OneToMany(targetEntity="League\FactoryMuffin\Test\Cat", mappedBy="user", cascade={"persist", "remove"}, orphanRemoval=true)
-     */
     private $cats;
 
     public function __construct()

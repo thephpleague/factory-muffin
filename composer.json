@@ -18,12 +18,11 @@
         "php": "^7.4 || ^8.0"
     },
     "require-dev": {
-        "doctrine/annotations": "^1.2",
-        "doctrine/cache": "^1.4",
-        "doctrine/orm": "^2.5",
+        "doctrine/orm": "^2.20 || ^3.0",
         "illuminate/database": "^8.83 || ^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0",
         "league/factory-muffin-faker": "^3.0@dev",
-        "phpunit/phpunit": "^9.6.34"
+        "phpunit/phpunit": "^9.6.34",
+        "symfony/cache": "^5.4 || ^6.0 || ^7.0 || ^8.0"
     },
     "suggest": {
         "doctrine/orm": "Factory Muffin supports doctrine through the repository store.",

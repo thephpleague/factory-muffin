@@ -12,9 +12,10 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
+use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\ORMSetup;
 use Doctrine\ORM\Tools\SchemaTool;
-use Doctrine\ORM\Tools\Setup;
 use League\FactoryMuffin\FactoryMuffin;
 use League\FactoryMuffin\Faker\Facade as Faker;
 use League\FactoryMuffin\Stores\RepositoryStore;
@@ -35,9 +36,13 @@ class DoctrineTest extends AbstractTestCase
             'driver'   => 'pdo_sqlite',
             'memory'   => true,
         ];
-        $config = Setup::createAnnotationMetadataConfiguration([__DIR__.'/entities'], true);
+        $config = ORMSetup::createXMLMetadataConfiguration([__DIR__.'/mapping'], true);
 
-        static::$em = EntityManager::create($dbParams, $config);
+        if (PHP_VERSION_ID >= 80400) {
+            $config->enableNativeLazyObjects(true);
+        }
+
+        static::$em = new EntityManager(DriverManager::getConnection($dbParams, $config), $config);
         static::$store = new RepositoryStore(static::$em);
         static::$fm = new FactoryMuffin(static::$store);
         $schemaTool = new SchemaTool(static::$em);
