@@ -147,7 +147,7 @@ The factory generator can be useful for setting up relationships between models.
 
 ##### Example 1
 
-When we create a Foo object, we will find that the Bar object will been generated and saved too, and it's id will be assigned to the `bar_id` attribute of the Foo model.
+When we create a Foo object, we will find that a Bar object has been generated and saved too, and its id will be assigned to the `bar_id` attribute of the Foo model.
 ```php
 $fm->define('Foo')->addDefinition('bar_id', 'factory|Bar');
 
@@ -189,11 +189,7 @@ You may encounter the following exceptions:
 * `League\FactoryMuffin\Exceptions\SaveMethodNotFoundException` will be thrown if the save function on your model does not exist.
 * Any other exception thrown by your model while trying to create or save it.
 
-You may call `isPendingOrSaved` with an instance of a model to check if it will be saved, or is already saved. There are 4 other helper functions available on the store:
-* You may call `pending` to return an array of all the objects waiting to be saved.
-* You may call `isPending` with an instance of a model to check if will be saved.
-* You may call `saved` to return an array of all the saved objects.
-* You may call `isSaved` with an instance of a model to check if it's saved.
+You may call `isPendingOrSaved` with an instance of a model to check if it will be saved, or is already saved. The `pending`, `isPending`, `saved`, and `isSaved` functions are available on the store.
 
 Also, a reminder that the `instance` function is still available if you don't want database persistence, and that you may pass `false` as the fourth argument to the `seed` function to have it call the `instance` function instead.
 
@@ -215,15 +211,11 @@ You may call `$fm->define('MyModel')->setMaker(function ($class) { return new $c
 When setting your attributes, we will call a public setter function on your model if one exists, rather than us just using `$object->$name = $value`. For example, the `foo_bar` attribute will be set using the `setFooBar` function if your model has one.
 
 Saving and deleting is handled by a store, which you may pass as the first parameter when creating your `League\FactoryMuffin\FactoryMuffin` instance. We provide the following stores under the `League\FactoryMuffin\Stores` namespace:
-* The `ModelStore` is used by default, and calls the `save` and `delete` functions on your models. You may pass different function names to its constructor like this: `new ModelStore('store', 'destroy')`.
+* The `ModelStore` is used by default, and calls the `save` and `delete` functions on your models. You may pass different function names to its constructor.
 * The `RepositoryStore` calls the `persist`, `remove`, and `flush` functions on the object you pass to its constructor, such as a Doctrine entity manager. Again, you may pass different function names to its constructor.
 * The `InMemoryStore` does not persist your models anywhere.
 
 If none of these are suitable, you may write your own store by extending the `AbstractStore` and implementing the `StoreInterface`.
-
-### Exceptions
-
-Each exception is documented with the documentation for the functions that throw them. All of our exceptions can be found under the `League\FactoryMuffin\Exceptions` namespace. Those relating to your definitions extend the `DefinitionException`, and those relating to your models extend the `ModelException`.
 
 ### Real Examples
 
@@ -298,7 +290,6 @@ class TestUserModel extends PHPUnit_Framework_TestCase
 ### Further Information
 
 If you want more information, the following resources are available to you:
-  * Generated api docs are available [here](http://factory-muffin.thephpleague.com/api/).
   * [Philip Brown's](https://github.com/philipbrown) article is available [here](http://culttt.com/2013/05/27/laravel-4-fixture-replacement-with-factorymuff/).
   * Our [test suite](tests) may also be useful to you.
 
