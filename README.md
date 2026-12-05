@@ -24,7 +24,7 @@ In your composer.json, simply add `"league/factory-muffin": "^3.3"` to your `"re
 }
 ```
 
-[Faker](https://github.com/fzaninotto/Faker) support is provided by [Factory Muffin Faker](https://github.com/thephpleague/factory-muffin-faker). If you want to enable faker support, then you need to add `"league/factory-muffin-faker": "^2.3"` too:
+[Faker](https://github.com/FakerPHP/Faker) support is provided by [Factory Muffin Faker](https://github.com/thephpleague/factory-muffin-faker). If you want to enable faker support, then you need to add `"league/factory-muffin-faker": "^2.3"` too:
 ```json
 {
     "require-dev": {
@@ -48,9 +48,11 @@ This is the usage guide for Factory Muffin 3.0. Within this guide, you will see 
 
 ### Model Definitions
 
-You can define model factories using the `define` function. You may call it like this: `$fm->define('Fully\Qualifed\ModelName')->addDefinitions('foo', 'bar')`, where `foo` is the name of the attribute you want set on your model, and `bar` describes how you wish to generate the attribute. You may also define multiple attributes at once like this: `$fm->define('Fully\Qualifed\ModelName')->setDefinitions('foo', 'bar')`. Note that both functions append to the internal attributes definition array rather than replacing it. Please see the generators section for more information on how this works.
+You can define model factories using the `define` function. You may call it like this: `$fm->define('Fully\Qualifed\ModelName')->addDefinition('foo', 'bar')`, where `foo` is the name of the attribute you want set on your model, and `bar` describes how you wish to generate the attribute. You may also define multiple attributes at once like this: `$fm->define('Fully\Qualifed\ModelName')->setDefinitions(['foo' => 'bar'])`. Note that both functions append to the internal attributes definition array rather than replacing it. Please see the generators section for more information on how this works.
 
-You can also define multiple different model definitions for your models. You can do this by prefixing the model class name with your "group" followed by a colon. This results in you defining your model like this: `$fm->define('myGroup:Fully\Qualifed\ModelName')->addDefinitions('bar', 'baz')`. You don't have to entirely define your model here because we will first look for a definition without the group prefix, then apply your group definition on top of that definition, overriding attribute definitions where required. Note that if you want to use group prefixes, you *must* also create a definition without the group prefix as well.
+You can also define multiple different model definitions for your models. You can do this by prefixing the model class name with your "group" followed by a colon. This results in you defining your model like this: `$fm->define('myGroup:Fully\Qualifed\ModelName')->addDefinition('bar', 'baz')`. You don't have to entirely define your model here because we will first look for a definition without the group prefix, then apply your group definition on top of that definition, overriding attribute definitions where required. Note that if you want to use group prefixes, you *must* also create a definition without the group prefix as well.
+
+The `define` function will throw a `League\FactoryMuffin\Exceptions\DefinitionAlreadyDefinedException` if you try to define the same definition twice. You may call the `getDefinition` function if you want to modify an existing definition.
 
 We have provided a nifty way for you to do this in your tests. PHPUnit provides a `setupBeforeClass` function. Within that function you can call `$fm->loadFactories(__DIR__ . '/factories');`, and it will include all files in the factories folder. Within those PHP files, you can put your definitions (all your code that calls the define function).
  
@@ -119,7 +121,7 @@ $fm->define('MyModel')->setDefinitions([
 
 ##### Example 5
 
-This will set the `name` attribute to a random female first name. Because we've called the `unique` method first, the attribute should be unique between all your generated models. Be careful with this if you're generating lots models because we might run out of unique items. Also, note that calling `Faker::setLocale('whatever')` will reset the internal unique list.
+This will set the `name` attribute to a random female first name. Because we've called the `unique` method first, the attribute should be unique between all your generated models. Be careful with this if you're generating a large number of models because we might run out of unique items. Also, note that calling `Faker::setLocale('whatever')` will reset the internal unique list.
 ```php
 use League\FactoryMuffin\Faker\Facade as Faker;
 
@@ -137,7 +139,7 @@ $fm->define('MyModel')->addDefinition('profile_pic', Faker::optional()->imageUrl
 
 ##### More
 
-Check out the [faker library](https://github.com/fzaninotto/Faker) itself to see all the available methods. There are far too many to cover in the documentation here, and far too many for them to cover in their documentation too. Note that you can fiddle with the underlying faker instance through the public methods on our faker class if you want.
+Check out the [faker library](https://github.com/FakerPHP/Faker) itself to see all the available methods. There are far too many to cover in the documentation here, and far too many for them to cover in their documentation too. Note that you can fiddle with the underlying faker instance through the public methods on our faker class if you want.
 
 #### Factory
 
@@ -145,9 +147,22 @@ The factory generator can be useful for setting up relationships between models.
 
 ##### Example 1
 
-When we create a Foo object, we will find that the Bar object will been generated and saved too, and it's id will be assigned to the `bar_id` attribute of the Foo model.
+When we create a Foo object, we will find that a Bar object has been generated and saved too, and its id will be assigned to the `bar_id` attribute of the Foo model.
 ```php
 $fm->define('Foo')->addDefinition('bar_id', 'factory|Bar');
+
+$fm->define('Bar')->addDefinition('baz', Faker::date('Y-m-d'));
+```
+
+#### Entity
+
+The entity generator works in the same way as the factory generator, but will return the generated model itself rather than its id. This is useful if your models expect objects for their relationships, as is the case with Doctrine.
+
+##### Example 1
+
+When we create a Foo object, we will find that a Bar object has been generated and saved too, and it will be assigned to the `bar` attribute of the Foo model.
+```php
+$fm->define('Foo')->addDefinition('bar', 'entity|Bar');
 
 $fm->define('Bar')->addDefinition('baz', Faker::date('Y-m-d'));
 ```
@@ -174,14 +189,9 @@ You may encounter the following exceptions:
 * `League\FactoryMuffin\Exceptions\SaveMethodNotFoundException` will be thrown if the save function on your model does not exist.
 * Any other exception thrown by your model while trying to create or save it.
 
-There are 5 other helper functions available:
-* You may call `pending` to return an array of all the objects waiting to be saved.
-* You may call `isPending` with an instance of a model to check if will be saved.
-* You may call `saved` to return an array of all the saved objects.
-* You may call `isSaved` with an instance of a model to check if it's saved.
-* You may call `isPendingOrSaved` with an instance of a model to check if it will be saved, or is already saved.
+You may call `isPendingOrSaved` with an instance of a model to check if it will be saved, or is already saved. The `pending`, `isPending`, `saved`, and `isSaved` functions are available on the store.
 
-Also, a reminder that the `instance` function is still available if you don't want database persistence.
+Also, a reminder that the `instance` function is still available if you don't want database persistence, and that you may pass `false` as the fourth argument to the `seed` function to have it call the `instance` function instead.
 
 ### Deleting
 
@@ -193,6 +203,19 @@ If one or more models cannot be deleted, a `League\FactoryMuffin\Exceptions\Dele
 * Any other exception thrown by your model while trying to delete it.
 
 It's recommended that you call the `deleteSaved` function from PHPUnit's `tearDownAfterClass` function, however, if you are writing tests using Laravel's `TestCase`, you should call the `deleteSaved` function from the `tearDown` method before calling `parent::tearDown`. This method flushes the application instance's bindings and Factory Muffin would not unable to execute its deletes. Further more, this unbinds the assigned exception handler and you will not be able to troubleshoot your tests due to binding resolution exceptions obfuscating the true exceptions.
+
+### Additional Customisation
+
+You may call `$fm->define('MyModel')->setMaker(function ($class) { return new $class('example'); })` in order to register a closure to customise the model creation. This will be used internally by Factory Muffin rather than us just straight up using `new $class()`.
+
+When setting your attributes, we will call a public setter function on your model if one exists, rather than us just using `$object->$name = $value`. For example, the `foo_bar` attribute will be set using the `setFooBar` function if your model has one.
+
+Saving and deleting is handled by a store, which you may pass as the first parameter when creating your `League\FactoryMuffin\FactoryMuffin` instance. We provide the following stores under the `League\FactoryMuffin\Stores` namespace:
+* The `ModelStore` is used by default, and calls the `save` and `delete` functions on your models. You may pass different function names to its constructor.
+* The `RepositoryStore` calls the `persist`, `remove`, and `flush` functions on the object you pass to its constructor, such as a Doctrine entity manager. Again, you may pass different function names to its constructor.
+* The `InMemoryStore` does not persist your models anywhere.
+
+If none of these are suitable, you may write your own store by extending the `AbstractStore` and implementing the `StoreInterface`.
 
 ### Real Examples
 
@@ -267,7 +290,6 @@ class TestUserModel extends PHPUnit_Framework_TestCase
 ### Further Information
 
 If you want more information, the following resources are available to you:
-  * Generated api docs are available [here](http://factory-muffin.thephpleague.com/api/).
   * [Philip Brown's](https://github.com/philipbrown) article is available [here](http://culttt.com/2013/05/27/laravel-4-fixture-replacement-with-factorymuff/).
   * Our [test suite](tests) may also be useful to you.
 
