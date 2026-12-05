@@ -26,7 +26,7 @@ use League\FactoryMuffin\Exceptions\SaveFailedException;
  * @author Scott Robertson <scottymeuk@gmail.com>
  * @author Anderson Ribeiro e Silva <dimrsilva@gmail.com>
  */
-abstract class AbstractStore
+abstract class AbstractStore implements StoreInterface
 {
     /**
      * The array of models we have created and are pending save.

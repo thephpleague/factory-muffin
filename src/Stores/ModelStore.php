@@ -24,7 +24,7 @@ use League\FactoryMuffin\Exceptions\SaveMethodNotFoundException;
  * @author Scott Robertson <scottymeuk@gmail.com>
  * @author Anderson Ribeiro e Silva <dimrsilva@gmail.com>
  */
-class ModelStore extends AbstractStore implements StoreInterface
+class ModelStore extends AbstractStore
 {
     /**
      * Create a new model store instance.
