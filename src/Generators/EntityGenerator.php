@@ -31,21 +31,21 @@ class EntityGenerator implements GeneratorInterface, PrefixInterface
      *
      * @var string
      */
-    private $kind;
+    private string $kind;
 
     /**
      * The model instance.
      *
      * @var object
      */
-    private $model;
+    private object $model;
 
     /**
      * The factory muffin instance.
      *
      * @var \League\FactoryMuffin\FactoryMuffin
      */
-    private $factoryMuffin;
+    private FactoryMuffin $factoryMuffin;
 
     /**
      * Create a new factory generator instance.
@@ -56,7 +56,7 @@ class EntityGenerator implements GeneratorInterface, PrefixInterface
      *
      * @return void
      */
-    public function __construct($kind, $model, FactoryMuffin $factoryMuffin)
+    public function __construct(string $kind, object $model, FactoryMuffin $factoryMuffin)
     {
         $this->kind = $kind;
         $this->model = $model;
@@ -87,7 +87,7 @@ class EntityGenerator implements GeneratorInterface, PrefixInterface
      *
      * @return object
      */
-    private function factory($name)
+    private function factory(string $name): object
     {
         if ($this->factoryMuffin->isPendingOrSaved($this->model)) {
             return $this->factoryMuffin->create($name);
@@ -101,7 +101,7 @@ class EntityGenerator implements GeneratorInterface, PrefixInterface
      *
      * @return string
      */
-    public static function getPrefix()
+    public static function getPrefix(): string
     {
         return 'entity|';
     }

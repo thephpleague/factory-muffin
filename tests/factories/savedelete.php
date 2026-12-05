@@ -11,6 +11,7 @@
  */
 
 $fm->define('ModelThatWillSaveStub');
+$fm->define('ModelThatReturnsItselfStub');
 $fm->define('ModelThatFailsToSaveStub');
 $fm->define('ModelThatFailsToDeleteStub');
 $fm->define('ModelThatAlsoFailsToDeleteStub');

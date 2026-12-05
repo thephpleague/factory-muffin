@@ -32,7 +32,7 @@ class DeletingFailedException extends Exception
      *
      * @var \Exception[]
      */
-    private $exceptions;
+    private array $exceptions;
 
     /**
      * Create a new deleting failed exception instance.
@@ -42,7 +42,7 @@ class DeletingFailedException extends Exception
      *
      * @return void
      */
-    public function __construct(array $exceptions, $message = null)
+    public function __construct(array $exceptions, ?string $message = null)
     {
         $this->exceptions = $exceptions;
 
@@ -63,7 +63,7 @@ class DeletingFailedException extends Exception
      *
      * @return string
      */
-    private function plural($word, $count)
+    private function plural(string $word, int $count): string
     {
         if ($count === 1) {
             return $word;
@@ -77,7 +77,7 @@ class DeletingFailedException extends Exception
      *
      * @return \Exception[]
      */
-    public function getExceptions()
+    public function getExceptions(): array
     {
         return $this->exceptions;
     }

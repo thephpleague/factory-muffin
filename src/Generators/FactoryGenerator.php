@@ -30,14 +30,14 @@ class FactoryGenerator extends EntityGenerator
      *
      * @var string[]
      */
-    private static $methods = ['getKey', 'pk'];
+    private static array $methods = ['getKey', 'pk'];
 
     /**
      * The factory properties.
      *
      * @var string[]
      */
-    private static $properties = ['id', '_id', 'Id'];
+    private static array $properties = ['id', '_id', 'Id'];
 
     /**
      * Generate, and return the attribute.
@@ -60,7 +60,7 @@ class FactoryGenerator extends EntityGenerator
      *
      * @return int|null
      */
-    private function getId($model)
+    private function getId(object $model)
     {
         // Check to see if we can get an id via our defined methods
         foreach (self::$methods as $method) {
@@ -75,6 +75,8 @@ class FactoryGenerator extends EntityGenerator
                 return $model->$property;
             }
         }
+
+        return null;
     }
 
     /**
@@ -82,7 +84,7 @@ class FactoryGenerator extends EntityGenerator
      *
      * @return string
      */
-    public static function getPrefix()
+    public static function getPrefix(): string
     {
         return 'factory|';
     }

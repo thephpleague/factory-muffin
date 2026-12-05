@@ -38,7 +38,7 @@ class DefinitionTest extends AbstractTestCase
     {
         $definitions = static::$fm->getDefinitions();
 
-        $this->assertCount(41, $definitions);
+        $this->assertCount(42, $definitions);
     }
 
     public function testBasicDefinitionFunctions()

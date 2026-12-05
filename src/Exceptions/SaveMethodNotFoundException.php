@@ -32,7 +32,7 @@ class SaveMethodNotFoundException extends MethodNotFoundException
      *
      * @return void
      */
-    public function __construct($class, $method, $message = null)
+    public function __construct(string $class, string $method, ?string $message = null)
     {
         if (!$message) {
             $message = "The save method '$method' was not found on the model: '$class'.";
