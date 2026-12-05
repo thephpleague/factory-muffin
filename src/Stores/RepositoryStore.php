@@ -26,7 +26,7 @@ use League\FactoryMuffin\Exceptions\SaveMethodNotFoundException;
  * @author Graham Campbell <graham@alt-three.com>
  * @author Michael Bodnarchuk <davert@codeception.com>
  */
-class RepositoryStore extends AbstractStore implements StoreInterface
+class RepositoryStore extends AbstractStore
 {
     /**
      * The underlying storage instance.

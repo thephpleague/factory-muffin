@@ -11,7 +11,7 @@ namespace League\FactoryMuffin\Stores;
  *
  * @author Maarten Bicknese <maarten.bicknese@gmail.com>
  */
-class InMemoryStore extends AbstractStore implements StoreInterface
+class InMemoryStore extends AbstractStore
 {
     /**
      * Save our object to the db, and keep track of it.
