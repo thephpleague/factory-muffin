@@ -50,9 +50,9 @@ class RepositoryStore extends AbstractStore implements StoreInterface
         $this->storage = $storage;
 
         $this->methods = [
-            'save'   => $saveMethod ?: 'persist',
-            'delete' => $deleteMethod ?: 'remove',
-            'flush'  => $flushMethod ?: 'flush',
+            'save'   => $saveMethod ?? 'persist',
+            'delete' => $deleteMethod ?? 'remove',
+            'flush'  => $flushMethod ?? 'flush',
         ];
     }
 

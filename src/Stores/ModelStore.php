@@ -35,8 +35,8 @@ class ModelStore extends AbstractStore implements StoreInterface
     public function __construct($saveMethod = null, $deleteMethod = null)
     {
         $this->methods = [
-            'save'   => $saveMethod ?: 'save',
-            'delete' => $deleteMethod ?: 'delete',
+            'save'   => $saveMethod ?? 'save',
+            'delete' => $deleteMethod ?? 'delete',
         ];
     }
 

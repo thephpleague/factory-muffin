@@ -115,7 +115,7 @@ abstract class AbstractStore
      */
     public function isPending($model)
     {
-        return in_array($model, $this->pending, true);
+        return isset($this->pending[spl_object_id($model)]);
     }
 
     /**
@@ -139,9 +139,7 @@ abstract class AbstractStore
     {
         $id = spl_object_id($model);
 
-        if (isset($this->pending[$id])) {
-            unset($this->pending[$id]);
-        }
+        unset($this->pending[$id]);
 
         $this->saved[$id] = $model;
     }
@@ -155,7 +153,7 @@ abstract class AbstractStore
      */
     public function isSaved($model)
     {
-        return in_array($model, $this->saved, true);
+        return isset($this->saved[spl_object_id($model)]);
     }
 
     /**
