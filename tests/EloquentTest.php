@@ -107,13 +107,8 @@ class EloquentTest extends AbstractTestCase
 
     public function testSavedObjects()
     {
-        $reflection = new ReflectionClass(static::$fm);
-        $store = $reflection->getProperty('store');
-        $store->setAccessible(true);
-        $value = $store->getValue(static::$fm);
-
-        $this->assertCount(55, $value->saved());
-        $this->assertCount(0, $value->pending());
+        $this->assertCount(55, static::$store->saved());
+        $this->assertCount(0, static::$store->pending());
     }
 }
 

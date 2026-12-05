@@ -41,7 +41,8 @@ class DoctrineTest extends AbstractTestCase
         $config = Setup::createAnnotationMetadataConfiguration([__DIR__.'/entities'], true);
 
         static::$em = EntityManager::create($dbParams, $config);
-        static::$fm = new FactoryMuffin(new RepositoryStore(static::$em));
+        static::$store = new RepositoryStore(static::$em);
+        static::$fm = new FactoryMuffin(static::$store);
         $schemaTool = new SchemaTool(static::$em);
         $classes = [
             static::$em->getClassMetadata(self::USER_ENTITY),
@@ -126,14 +127,9 @@ class DoctrineTest extends AbstractTestCase
 
     public function testSavedObjects()
     {
-        $reflection = new ReflectionClass(static::$fm);
-        $store = $reflection->getProperty('store');
-        $store->setAccessible(true);
-        $value = $store->getValue(static::$fm);
-
         // 50 cats + 50 corresponding users + 5 users without cats
-        $this->assertCount(105, $value->saved());
-        $this->assertCount(0, $value->pending());
+        $this->assertCount(105, static::$store->saved());
+        $this->assertCount(0, static::$store->pending());
     }
 
     public function testDeleteSaved()

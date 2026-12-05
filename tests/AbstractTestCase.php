@@ -12,6 +12,7 @@
 
 use League\FactoryMuffin\FactoryMuffin;
 use League\FactoryMuffin\Faker\Facade as Faker;
+use League\FactoryMuffin\Stores\ModelStore;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -24,12 +25,15 @@ abstract class AbstractTestCase extends TestCase
 {
     protected static $fm;
 
+    protected static $store;
+
     /**
      * @beforeClass
      */
     public static function setUpFactories()
     {
-        static::$fm = new FactoryMuffin();
+        static::$store = new ModelStore();
+        static::$fm = new FactoryMuffin(static::$store);
         static::$fm->loadFactories(__DIR__.'/factories');
         Faker::setLocale('en_GB');
     }

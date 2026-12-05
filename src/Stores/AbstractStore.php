@@ -101,9 +101,9 @@ abstract class AbstractStore
      */
     public function markPending($model)
     {
-        $hash = spl_object_hash($model);
+        $id = spl_object_id($model);
 
-        $this->pending[$hash] = $model;
+        $this->pending[$id] = $model;
     }
 
     /**
@@ -137,13 +137,13 @@ abstract class AbstractStore
      */
     public function markSaved($model)
     {
-        $hash = spl_object_hash($model);
+        $id = spl_object_id($model);
 
-        if (isset($this->pending[$hash])) {
-            unset($this->pending[$hash]);
+        if (isset($this->pending[$id])) {
+            unset($this->pending[$id]);
         }
 
-        $this->saved[$hash] = $model;
+        $this->saved[$id] = $model;
     }
 
     /**

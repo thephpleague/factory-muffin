@@ -13,7 +13,7 @@ It's basically a "[factory\_bot](https://github.com/thoughtbot/factory_bot)", si
 
 ## Installing
 
-[PHP](https://php.net) 5.4-8.3 and [Composer](https://getcomposer.org) are required.
+[PHP](https://php.net) 7.4-8.6 and [Composer](https://getcomposer.org) are required.
 
 In your composer.json, simply add `"league/factory-muffin": "^4.0"` to your `"require-dev"` section:
 ```json

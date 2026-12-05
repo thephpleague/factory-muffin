@@ -27,16 +27,11 @@ class SaveAndDeleteTest extends AbstractTestCase
     public function testShouldCreateAndDelete()
     {
         $obj = static::$fm->create('ModelThatWillSaveStub');
-        $reflection = new ReflectionClass(static::$fm);
-        $store = $reflection->getProperty('store');
-        $store->setAccessible(true);
-        $value = $store->getValue(static::$fm);
-
-        $this->assertTrue($value->isSaved($obj));
+        $this->assertTrue(static::$store->isSaved($obj));
         $this->assertTrue(is_numeric($obj->id));
-        $this->assertTrue(is_array($value->saved()));
-        $this->assertCount(1, $value->saved());
-        $this->assertCount(0, $value->pending());
+        $this->assertTrue(is_array(static::$store->saved()));
+        $this->assertCount(1, static::$store->saved());
+        $this->assertCount(0, static::$store->pending());
 
         static::$fm->deleteSaved();
     }
@@ -44,14 +39,9 @@ class SaveAndDeleteTest extends AbstractTestCase
     public function testShouldNotSave()
     {
         $obj = static::$fm->instance('ModelThatWillSaveStub');
-        $reflection = new ReflectionClass(static::$fm);
-        $store = $reflection->getProperty('store');
-        $store->setAccessible(true);
-        $value = $store->getValue(static::$fm);
-
-        $this->assertCount(0, $value->saved());
-        $this->assertCount(0, $value->pending());
-        $this->assertFalse($value->isSaved($obj));
+        $this->assertCount(0, static::$store->saved());
+        $this->assertCount(0, static::$store->pending());
+        $this->assertFalse(static::$store->isSaved($obj));
     }
 
     public function testShouldThrowExceptionAfterSaveMethodRename()
