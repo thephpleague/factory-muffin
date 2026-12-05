@@ -26,8 +26,6 @@ class DirectoryNotFoundException extends Exception
 {
     /**
      * The path.
-     *
-     * @var string
      */
     private string $path;
 
@@ -52,8 +50,6 @@ class DirectoryNotFoundException extends Exception
 
     /**
      * Get the path.
-     *
-     * @return string
      */
     public function getPath(): string
     {

@@ -27,31 +27,25 @@ class ClosureGenerator implements GeneratorInterface
 {
     /**
      * The kind of attribute that will be generated.
-     *
-     * @var \Closure
      */
     protected Closure $kind;
 
     /**
      * The model instance.
-     *
-     * @var object
      */
     protected object $model;
 
     /**
      * The factory muffin instance.
-     *
-     * @var \League\FactoryMuffin\FactoryMuffin
      */
     protected FactoryMuffin $factoryMuffin;
 
     /**
      * Create a new closure generator instance.
      *
-     * @param \Closure                            $kind          The kind of attribute.
-     * @param object                              $model         The model instance.
-     * @param \League\FactoryMuffin\FactoryMuffin $factoryMuffin The factory muffin instance.
+     * @param Closure       $kind          The kind of attribute.
+     * @param object        $model         The model instance.
+     * @param FactoryMuffin $factoryMuffin The factory muffin instance.
      *
      * @return void
      */

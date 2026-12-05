@@ -26,31 +26,25 @@ class EntityGenerator implements GeneratorInterface, PrefixInterface
 {
     /**
      * The kind of attribute that will be generated.
-     *
-     * @var string
      */
     private string $kind;
 
     /**
      * The model instance.
-     *
-     * @var object
      */
     private object $model;
 
     /**
      * The factory muffin instance.
-     *
-     * @var \League\FactoryMuffin\FactoryMuffin
      */
     private FactoryMuffin $factoryMuffin;
 
     /**
      * Create a new factory generator instance.
      *
-     * @param string                              $kind          The kind of attribute.
-     * @param object                              $model         The model instance.
-     * @param \League\FactoryMuffin\FactoryMuffin $factoryMuffin The factory muffin instance.
+     * @param string        $kind          The kind of attribute.
+     * @param object        $model         The model instance.
+     * @param FactoryMuffin $factoryMuffin The factory muffin instance.
      *
      * @return void
      */
@@ -82,8 +76,6 @@ class EntityGenerator implements GeneratorInterface, PrefixInterface
      * are generating it for has been saved (the create function was used).
      *
      * @param string $name The model definition name.
-     *
-     * @return object
      */
     private function factory(string $name): object
     {
@@ -96,8 +88,6 @@ class EntityGenerator implements GeneratorInterface, PrefixInterface
 
     /**
      * Get the generator prefix.
-     *
-     * @return string
      */
     public static function getPrefix(): string
     {

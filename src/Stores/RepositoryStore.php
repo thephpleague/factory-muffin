@@ -29,18 +29,11 @@ class RepositoryStore extends AbstractStore
      * The underlying storage instance.
      *
      * For Doctrine, this will be an EntityManager instance.
-     *
-     * @var object
      */
     protected object $storage;
 
     /**
      * Create a new repository store instance.
-     *
-     * @param object      $storage
-     * @param string|null $saveMethod
-     * @param string|null $deleteMethod
-     * @param string|null $flushMethod
      *
      * @return void
      */
@@ -49,9 +42,9 @@ class RepositoryStore extends AbstractStore
         $this->storage = $storage;
 
         $this->methods = [
-            'save'   => $saveMethod ?? 'persist',
+            'save' => $saveMethod ?? 'persist',
             'delete' => $deleteMethod ?? 'remove',
-            'flush'  => $flushMethod ?? 'flush',
+            'flush' => $flushMethod ?? 'flush',
         ];
     }
 
@@ -60,10 +53,8 @@ class RepositoryStore extends AbstractStore
      *
      * @param object $model The model instance.
      *
-     * @throws \League\FactoryMuffin\Exceptions\FlushMethodNotFoundException
-     * @throws \League\FactoryMuffin\Exceptions\SaveMethodNotFoundException
-     *
-     * @return bool
+     * @throws FlushMethodNotFoundException
+     * @throws SaveMethodNotFoundException
      */
     protected function save(object $model): bool
     {
@@ -82,9 +73,7 @@ class RepositoryStore extends AbstractStore
     /**
      * Flushes changes to storage.
      *
-     * @throws \League\FactoryMuffin\Exceptions\FlushMethodNotFoundException
-     *
-     * @return bool
+     * @throws FlushMethodNotFoundException
      */
     protected function flush(): bool
     {
@@ -104,9 +93,7 @@ class RepositoryStore extends AbstractStore
      *
      * @param object $model The model instance.
      *
-     * @throws \League\FactoryMuffin\Exceptions\DeleteMethodNotFoundException
-     *
-     * @return bool
+     * @throws DeleteMethodNotFoundException
      */
     protected function delete(object $model): bool
     {
@@ -124,9 +111,7 @@ class RepositoryStore extends AbstractStore
     /**
      * Delete all the saved models.
      *
-     * @throws \League\FactoryMuffin\Exceptions\DeletingFailedException
-     *
-     * @return void
+     * @throws DeletingFailedException
      */
     public function deleteSaved(): void
     {

@@ -25,15 +25,12 @@ class ModelStore extends AbstractStore
     /**
      * Create a new model store instance.
      *
-     * @param string|null $saveMethod
-     * @param string|null $deleteMethod
-     *
      * @return void
      */
     public function __construct(?string $saveMethod = null, ?string $deleteMethod = null)
     {
         $this->methods = [
-            'save'   => $saveMethod ?? 'save',
+            'save' => $saveMethod ?? 'save',
             'delete' => $deleteMethod ?? 'delete',
         ];
     }
@@ -43,9 +40,7 @@ class ModelStore extends AbstractStore
      *
      * @param object $model The model instance.
      *
-     * @throws \League\FactoryMuffin\Exceptions\SaveMethodNotFoundException
-     *
-     * @return bool
+     * @throws SaveMethodNotFoundException
      */
     protected function save(object $model): bool
     {
@@ -63,9 +58,7 @@ class ModelStore extends AbstractStore
      *
      * @param object $model The model instance.
      *
-     * @throws \League\FactoryMuffin\Exceptions\DeleteMethodNotFoundException
-     *
-     * @return bool
+     * @throws DeleteMethodNotFoundException
      */
     protected function delete(object $model): bool
     {

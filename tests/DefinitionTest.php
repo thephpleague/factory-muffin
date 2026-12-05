@@ -237,7 +237,7 @@ class DefinitionTest extends AbstractTestCase
         try {
             static::$fm->define('foo:DogModelStub')->setDefinitions([
                 'name' => Faker::firstNameMale(),
-                'age'  => Faker::numberBetween(1, 15),
+                'age' => Faker::numberBetween(1, 15),
             ]);
         } catch (DefinitionNotFoundException $e) {
             $this->assertSame("The model definition 'DogModelStub' is undefined.", $e->getMessage());

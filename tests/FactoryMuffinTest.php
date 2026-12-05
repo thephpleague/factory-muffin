@@ -121,7 +121,7 @@ class FactoryMuffinTest extends AbstractTestCase
 
     public function testShouldNotCallInvokableObjects()
     {
-        $invokable = new class() {
+        $invokable = new class {
             public function __invoke()
             {
                 return 'just a string';
@@ -191,13 +191,11 @@ class MainModelStub
 #[\AllowDynamicProperties]
 class FakerDefaultingModelStub extends MainModelStub
 {
-    //
 }
 
 #[\AllowDynamicProperties]
 class CounterModelStub
 {
-    //
 }
 
 #[\AllowDynamicProperties]

@@ -21,15 +21,11 @@ final class Definition
 {
     /**
      * The model class name.
-     *
-     * @var string
      */
     private string $class;
 
     /**
      * The model group.
-     *
-     * @var string|null
      */
     private ?string $group = null;
 
@@ -56,8 +52,6 @@ final class Definition
 
     /**
      * The attribute definitions.
-     *
-     * @var array
      */
     private array $definitions = [];
 
@@ -75,8 +69,6 @@ final class Definition
 
     /**
      * Returns the real model class without the group prefix.
-     *
-     * @return string
      */
     public function getClass(): string
     {
@@ -87,8 +79,6 @@ final class Definition
      * Set the model group.
      *
      * @param string|null $group The model group.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function setGroup(?string $group): self
     {
@@ -99,8 +89,6 @@ final class Definition
 
     /**
      * Get the model group.
-     *
-     * @return string|null
      */
     public function getGroup(): ?string
     {
@@ -111,8 +99,6 @@ final class Definition
      * Set the maker.
      *
      * @param callable $maker The maker.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function setMaker(callable $maker): self
     {
@@ -123,8 +109,6 @@ final class Definition
 
     /**
      * Clear the maker.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function clearMaker(): self
     {
@@ -135,8 +119,6 @@ final class Definition
 
     /**
      * Get the maker.
-     *
-     * @return callable|null
      */
     public function getMaker(): ?callable
     {
@@ -147,8 +129,6 @@ final class Definition
      * Set the setter.
      *
      * @param callable $setter The setter.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function setSetter(callable $setter): self
     {
@@ -159,8 +139,6 @@ final class Definition
 
     /**
      * Clear the setter.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function clearSetter(): self
     {
@@ -171,8 +149,6 @@ final class Definition
 
     /**
      * Get the setter.
-     *
-     * @return callable|null
      */
     public function getSetter(): ?callable
     {
@@ -183,8 +159,6 @@ final class Definition
      * Set the callback.
      *
      * @param callable $callback The callback.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function setCallback(callable $callback): self
     {
@@ -195,8 +169,6 @@ final class Definition
 
     /**
      * Clear the callback.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function clearCallback(): self
     {
@@ -207,8 +179,6 @@ final class Definition
 
     /**
      * Get the callback.
-     *
-     * @return callable|null
      */
     public function getCallback(): ?callable
     {
@@ -222,8 +192,6 @@ final class Definition
      *
      * @param string $attribute  The attribute name.
      * @param mixed  $definition The attribute definition.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function addDefinition(string $attribute, $definition): self
     {
@@ -239,8 +207,6 @@ final class Definition
      * instead of switching them out for the new ones.
      *
      * @param array $definitions The attribute definitions.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function setDefinitions(array $definitions = []): self
     {
@@ -251,8 +217,6 @@ final class Definition
 
     /**
      * Clear the attribute definitions.
-     *
-     * @return \League\FactoryMuffin\Definition
      */
     public function clearDefinitions(): self
     {
@@ -263,8 +227,6 @@ final class Definition
 
     /**
      * Get the attribute definitions.
-     *
-     * @return array
      */
     public function getDefinitions(): array
     {

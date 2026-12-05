@@ -25,8 +25,6 @@ class SaveFailedException extends ModelException
 {
     /**
      * The validation errors.
-     *
-     * @var string|null
      */
     private ?string $validationErrors;
 
@@ -63,8 +61,6 @@ class SaveFailedException extends ModelException
      * punctuation character. If null is passed, then null is returned also.
      *
      * @param string|array|null $errors
-     *
-     * @return string|null
      */
     private static function formatErrors($errors): ?string
     {
@@ -89,8 +85,6 @@ class SaveFailedException extends ModelException
      * Format the given error.
      *
      * @param string|null $error
-     *
-     * @return string
      */
     private static function formatError($error): string
     {
@@ -105,8 +99,6 @@ class SaveFailedException extends ModelException
 
     /**
      * Get the validation errors.
-     *
-     * @return string|null
      */
     public function getValidationErrors(): ?string
     {

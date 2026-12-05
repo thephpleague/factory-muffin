@@ -21,46 +21,46 @@ $fm->define('IdTestModelNullStub');
 
 $fm->define('IdTestModelStub')->setDefinitions([
     'modelGetKey' => 'factory|IdTestModelGetKeyStub',
-    'modelPk'     => 'factory|IdTestModelPkStub',
-    'model_id'    => 'factory|IdTestModelIdStub',
-    'model_null'  => 'factory|IdTestModelNullStub',
+    'modelPk' => 'factory|IdTestModelPkStub',
+    'model_id' => 'factory|IdTestModelIdStub',
+    'model_null' => 'factory|IdTestModelNullStub',
 ]);
 
 $fm->define('FakerDefaultingModelStub')->setDefinitions([
-    'title'         => Faker::word(),
-    'email'         => Faker::email(),
-    'content'       => Faker::text(),
-    'card'          => Faker::creditCardDetails(),
-    'url'           => Faker::url(),
-    'unique_text'   => Faker::unique()->text(),
+    'title' => Faker::word(),
+    'email' => Faker::email(),
+    'content' => Faker::text(),
+    'card' => Faker::creditCardDetails(),
+    'url' => Faker::url(),
+    'unique_text' => Faker::unique()->text(),
     'optional_text' => Faker::optional()->text(),
 ]);
 
 $fm->define('MainModelStub')->setDefinitions([
-    'modelb_id'    => 'factory|FakerDefaultingModelStub',
-    'name'         => Faker::word(),
-    'email'        => Faker::email(),
-    'message'      => Faker::text(),
-    'number'       => Faker::randomNumber(9),
-    'created'      => Faker::date('Y-m-d'),
-    'full_name'    => Faker::name(),
-    'string_4'     => Faker::word(4),
-    'text_4'       => Faker::text(5),
-    'text_100'     => Faker::text(),
-    'text'         => Faker::text(),
-    'text_actual'  => 'sneakyString',
-    'text_static'  => 'static::text',
+    'modelb_id' => 'factory|FakerDefaultingModelStub',
+    'name' => Faker::word(),
+    'email' => Faker::email(),
+    'message' => Faker::text(),
+    'number' => Faker::randomNumber(9),
+    'created' => Faker::date('Y-m-d'),
+    'full_name' => Faker::name(),
+    'string_4' => Faker::word(4),
+    'text_4' => Faker::text(5),
+    'text_100' => Faker::text(),
+    'text' => Faker::text(),
+    'text_actual' => 'sneakyString',
+    'text_static' => 'static::text',
     'array_static' => ['static', 'text'],
-    'text_func'    => 'date',
-    'text_method'  => 'ComplexModelStub::fortyDaysFromNow',
+    'text_func' => 'date',
+    'text_method' => 'ComplexModelStub::fortyDaysFromNow',
     'array_method' => ['ComplexModelStub', 'fortyDaysFromNow'],
-    'boolean'      => Faker::boolean(),
-    'lat'          => Faker::latitude(),
-    'lon'          => Faker::longitude(),
+    'boolean' => Faker::boolean(),
+    'lat' => Faker::latitude(),
+    'lon' => Faker::longitude(),
     'text_closure' => function () {
         return 'just a string';
     },
-    'static_func'  => static function () {
+    'static_func' => static function () {
         return 'just a string';
     },
     'this_closure' => function () {
@@ -78,7 +78,7 @@ $fm->define('CounterModelStub')->addDefinition('count', function () {
 
 $fm->define('ModelWithStaticMethodFactory')->setDefinitions([
     'string' => 'just a string',
-    'data'   => function ($object, $saved) {
+    'data' => function ($object, $saved) {
         return compact('object', 'saved');
     },
 ]);

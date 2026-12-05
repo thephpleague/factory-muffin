@@ -24,8 +24,6 @@ class MethodNotFoundException extends ModelException
 {
     /**
      * The method name.
-     *
-     * @var string
      */
     private string $methodName;
 
@@ -47,8 +45,6 @@ class MethodNotFoundException extends ModelException
 
     /**
      * Get the method name.
-     *
-     * @return string
      */
     public function getMethodName(): string
     {

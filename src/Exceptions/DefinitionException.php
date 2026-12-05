@@ -26,8 +26,6 @@ class DefinitionException extends Exception
 {
     /**
      * The model definition name.
-     *
-     * @var string
      */
     private string $definitionName;
 
@@ -48,8 +46,6 @@ class DefinitionException extends Exception
 
     /**
      * Get the model definition name.
-     *
-     * @return string
      */
     public function getDefinitionName(): string
     {

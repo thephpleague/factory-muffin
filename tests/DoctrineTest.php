@@ -25,16 +25,16 @@ use League\FactoryMuffin\Stores\RepositoryStore;
  */
 class DoctrineTest extends AbstractTestCase
 {
-    const USER_ENTITY = 'League\FactoryMuffin\Test\User';
-    const CAT_ENTITY = 'League\FactoryMuffin\Test\Cat';
+    public const USER_ENTITY = 'League\FactoryMuffin\Test\User';
+    public const CAT_ENTITY = 'League\FactoryMuffin\Test\Cat';
 
     protected static $em;
 
     public static function setUpBeforeClass(): void
     {
         $dbParams = [
-            'driver'   => 'pdo_sqlite',
-            'memory'   => true,
+            'driver' => 'pdo_sqlite',
+            'memory' => true,
         ];
         $config = ORMSetup::createXMLMetadataConfiguration([__DIR__.'/mapping'], true);
 
@@ -54,8 +54,8 @@ class DoctrineTest extends AbstractTestCase
         $schemaTool->createSchema($classes);
 
         static::$fm->define(self::USER_ENTITY)->setDefinitions([
-            'name'   => Faker::firstNameMale(),
-            'email'  => Faker::email(),
+            'name' => Faker::firstNameMale(),
+            'email' => Faker::email(),
         ]);
 
         static::$fm->getDefinition(self::USER_ENTITY)->setCallback(function ($model) {
@@ -63,8 +63,8 @@ class DoctrineTest extends AbstractTestCase
         });
 
         static::$fm->define(self::CAT_ENTITY)->setDefinitions([
-            'name'    => Faker::firstNameFemale(),
-            'user'    => 'entity|'.self::USER_ENTITY,
+            'name' => Faker::firstNameFemale(),
+            'user' => 'entity|'.self::USER_ENTITY,
         ]);
 
         Faker::setLocale('en_GB');

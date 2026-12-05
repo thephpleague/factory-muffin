@@ -26,15 +26,11 @@ abstract class AbstractStore implements StoreInterface
 {
     /**
      * The array of models we have created and are pending save.
-     *
-     * @var array
      */
     private array $pending = [];
 
     /**
      * The array of models we have created and have saved.
-     *
-     * @var array
      */
     private array $saved = [];
 
@@ -50,9 +46,7 @@ abstract class AbstractStore implements StoreInterface
      *
      * @param object $model The model instance.
      *
-     * @throws \League\FactoryMuffin\Exceptions\SaveFailedException
-     *
-     * @return void
+     * @throws SaveFailedException
      */
     public function persist(object $model): void
     {
@@ -75,8 +69,6 @@ abstract class AbstractStore implements StoreInterface
      * @param object $model The model instance.
      *
      * @throws \League\FactoryMuffin\Exceptions\SaveMethodNotFoundException
-     *
-     * @return bool
      */
     abstract protected function save(object $model): bool;
 
@@ -94,8 +86,6 @@ abstract class AbstractStore implements StoreInterface
      * Mark a model as waiting to be saved.
      *
      * @param object $model The model instance.
-     *
-     * @return void
      */
     public function markPending(object $model): void
     {
@@ -108,8 +98,6 @@ abstract class AbstractStore implements StoreInterface
      * Is the model waiting to be saved?
      *
      * @param object $model The model instance.
-     *
-     * @return bool
      */
     public function isPending(object $model): bool
     {
@@ -130,8 +118,6 @@ abstract class AbstractStore implements StoreInterface
      * Mark a model as saved.
      *
      * @param object $model The model instance.
-     *
-     * @return void
      */
     public function markSaved(object $model): void
     {
@@ -146,8 +132,6 @@ abstract class AbstractStore implements StoreInterface
      * Is the model saved?
      *
      * @param object $model The model instance.
-     *
-     * @return bool
      */
     public function isSaved(object $model): bool
     {
@@ -157,9 +141,7 @@ abstract class AbstractStore implements StoreInterface
     /**
      * Delete all the saved models.
      *
-     * @throws \League\FactoryMuffin\Exceptions\DeletingFailedException
-     *
-     * @return void
+     * @throws DeletingFailedException
      */
     public function deleteSaved(): void
     {
@@ -187,8 +169,6 @@ abstract class AbstractStore implements StoreInterface
      * @param object $model The model instance.
      *
      * @throws \League\FactoryMuffin\Exceptions\DeleteMethodNotFoundException
-     *
-     * @return bool
      */
     abstract protected function delete(object $model): bool;
 }
