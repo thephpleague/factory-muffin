@@ -210,6 +210,8 @@ You may call `$fm->define('MyModel')->setMaker(function ($class) { return new $c
 
 When setting your attributes, we will call a public setter function on your model if one exists, rather than us just using `$object->$name = $value`. For example, the `foo_bar` attribute will be set using the `setFooBar` function if your model has one.
 
+You may call `$fm->define('MyModel')->setSetter(function ($object, $name, $value) {})` in order to register a closure to set the attributes yourself, rather than us doing the above.
+
 Saving and deleting is handled by a store, which you may pass as the first parameter when creating your `League\FactoryMuffin\FactoryMuffin` instance. We provide the following stores under the `League\FactoryMuffin\Stores` namespace:
 * The `ModelStore` is used by default, and calls the `save` and `delete` functions on your models. You may pass different function names to its constructor.
 * The `RepositoryStore` calls the `persist`, `remove`, and `flush` functions on the object you pass to its constructor, such as a Doctrine entity manager. Again, you may pass different function names to its constructor.

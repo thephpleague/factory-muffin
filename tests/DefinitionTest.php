@@ -37,7 +37,7 @@ class DefinitionTest extends AbstractTestCase
     {
         $definitions = static::$fm->getDefinitions();
 
-        $this->assertCount(43, $definitions);
+        $this->assertCount(45, $definitions);
     }
 
     public function testBasicDefinitionFunctions()
@@ -85,6 +85,23 @@ class DefinitionTest extends AbstractTestCase
 
         $definition->clearCallback();
         $this->assertNull($definition->getCallback());
+    }
+
+    public function testSetterDefinitionFunctions()
+    {
+        $definition = static::$fm->getDefinition('AttributeDefinitionsStub');
+
+        $this->assertNull($definition->getSetter());
+
+        $setter = function () {
+            return $foo;
+        };
+
+        $definition->setSetter($setter);
+        $this->assertSame($setter, $definition->getSetter());
+
+        $definition->clearSetter();
+        $this->assertNull($definition->getSetter());
     }
 
     public function testDefineWithReplacementGenerators()
@@ -371,6 +388,22 @@ class DefinitionTest extends AbstractTestCase
         $this->assertInstanceOf('CustomMakerStub', $obj);
         $this->assertSame('bar', $obj->foo);
     }
+
+    public function testCustomSetter()
+    {
+        $obj = static::$fm->instance('CustomSetterStub');
+
+        $this->assertInstanceOf('CustomSetterStub', $obj);
+        $this->assertSame('qwerty', $obj->getFoo());
+    }
+
+    public function testNoSetterGroup()
+    {
+        $obj = static::$fm->instance('clear:CustomSetterStub');
+
+        $this->assertInstanceOf('CustomSetterStub', $obj);
+        $this->assertSame('QWERTY', $obj->getFoo());
+    }
 }
 
 class AttributeDefinitionsStub
@@ -493,5 +526,20 @@ class CustomMakerStub
     public function delete()
     {
         return true;
+    }
+}
+
+class CustomSetterStub
+{
+    private $foo;
+
+    public function setFoo($foo)
+    {
+        $this->foo = strtoupper($foo);
+    }
+
+    public function getFoo()
+    {
+        return $this->foo;
     }
 }
