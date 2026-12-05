@@ -32,7 +32,7 @@ class GeneratorFactory
      *
      * @return mixed
      */
-    public function generate($kind, $model, FactoryMuffin $factoryMuffin)
+    public function generate($kind, object $model, FactoryMuffin $factoryMuffin)
     {
         $generator = $this->make($kind, $model, $factoryMuffin);
 
@@ -52,7 +52,7 @@ class GeneratorFactory
      *
      * @return \League\FactoryMuffin\Generators\GeneratorInterface|null
      */
-    public function make($kind, $model, FactoryMuffin $factoryMuffin)
+    public function make($kind, object $model, FactoryMuffin $factoryMuffin): ?GeneratorInterface
     {
         if (!self::isRelative($kind) && is_callable($kind)) {
             return new CallableGenerator($kind, $model, $factoryMuffin);
@@ -65,6 +65,8 @@ class GeneratorFactory
         if (is_string($kind) && strpos($kind, FactoryGenerator::getPrefix()) === 0) {
             return new FactoryGenerator($kind, $model, $factoryMuffin);
         }
+
+        return null;
     }
 
     /**
@@ -76,7 +78,7 @@ class GeneratorFactory
      *
      * @return bool
      */
-    private static function isRelative($kind)
+    private static function isRelative($kind): bool
     {
         if (is_array($kind)) {
             $kind = reset($kind);

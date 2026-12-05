@@ -33,7 +33,7 @@ class RepositoryStore extends AbstractStore implements StoreInterface
      *
      * @var object
      */
-    protected $storage;
+    protected object $storage;
 
     /**
      * Create a new repository store instance.
@@ -41,11 +41,11 @@ class RepositoryStore extends AbstractStore implements StoreInterface
      * @param object      $storage
      * @param string|null $saveMethod
      * @param string|null $deleteMethod
-     * @param string|null $deleteMethod
+     * @param string|null $flushMethod
      *
      * @return void
      */
-    public function __construct($storage, $saveMethod = null, $deleteMethod = null, $flushMethod = null)
+    public function __construct(object $storage, ?string $saveMethod = null, ?string $deleteMethod = null, ?string $flushMethod = null)
     {
         $this->storage = $storage;
 
@@ -66,7 +66,7 @@ class RepositoryStore extends AbstractStore implements StoreInterface
      *
      * @return bool
      */
-    protected function save($model)
+    protected function save(object $model): bool
     {
         $method = $this->methods['save'];
 
@@ -87,7 +87,7 @@ class RepositoryStore extends AbstractStore implements StoreInterface
      *
      * @return bool
      */
-    protected function flush()
+    protected function flush(): bool
     {
         $method = $this->methods['flush'];
 
@@ -109,7 +109,7 @@ class RepositoryStore extends AbstractStore implements StoreInterface
      *
      * @return bool
      */
-    protected function delete($model)
+    protected function delete(object $model): bool
     {
         $method = $this->methods['delete'];
 
@@ -129,7 +129,7 @@ class RepositoryStore extends AbstractStore implements StoreInterface
      *
      * @return void
      */
-    public function deleteSaved()
+    public function deleteSaved(): void
     {
         parent::deleteSaved();
 

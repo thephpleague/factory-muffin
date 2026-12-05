@@ -32,7 +32,7 @@ class ModelNotFoundException extends ModelException
      *
      * @return void
      */
-    public function __construct($class, $message = null)
+    public function __construct(string $class, ?string $message = null)
     {
         if (!$message) {
             $message = "The model class '$class' is undefined.";

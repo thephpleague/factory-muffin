@@ -26,9 +26,9 @@ class SaveFailedException extends ModelException
     /**
      * The validation errors.
      *
-     * @var string|string[]|null
+     * @var string|null
      */
-    private $validationErrors;
+    private ?string $validationErrors;
 
     /**
      * Create a new save failed exception instance.
@@ -39,7 +39,7 @@ class SaveFailedException extends ModelException
      *
      * @return void
      */
-    public function __construct($class, $errors = null, $message = null)
+    public function __construct(string $class, $errors = null, ?string $message = null)
     {
         $errors = self::formatErrors($errors);
 
@@ -66,7 +66,7 @@ class SaveFailedException extends ModelException
      *
      * @return string|null
      */
-    private static function formatErrors($errors)
+    private static function formatErrors($errors): ?string
     {
         if (!$errors) {
             return null;
@@ -75,7 +75,7 @@ class SaveFailedException extends ModelException
         if (is_array($errors)) {
             $formatted = [];
 
-            array_walk_recursive($errors, function ($error) use (&$formatted) {
+            array_walk_recursive($errors, function ($error) use (&$formatted): void {
                 $formatted[] = self::formatError($error);
             });
 
@@ -92,7 +92,7 @@ class SaveFailedException extends ModelException
      *
      * @return string
      */
-    private static function formatError($error)
+    private static function formatError($error): string
     {
         $error = trim((string) $error);
 
@@ -108,7 +108,7 @@ class SaveFailedException extends ModelException
      *
      * @return string|null
      */
-    public function getValidationErrors()
+    public function getValidationErrors(): ?string
     {
         return $this->validationErrors;
     }

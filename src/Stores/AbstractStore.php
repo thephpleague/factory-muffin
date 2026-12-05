@@ -31,21 +31,21 @@ abstract class AbstractStore
      *
      * @var array
      */
-    private $pending = [];
+    private array $pending = [];
 
     /**
      * The array of models we have created and have saved.
      *
      * @var array
      */
-    private $saved = [];
+    private array $saved = [];
 
     /**
      * The underlying operational method names.
      *
      * @var string[]
      */
-    protected $methods = [];
+    protected array $methods = [];
 
     /**
      * Save the model to the database.
@@ -56,7 +56,7 @@ abstract class AbstractStore
      *
      * @return void
      */
-    public function persist($model)
+    public function persist(object $model): void
     {
         if (!$this->save($model)) {
             if (isset($model->validationErrors) && $model->validationErrors) {
@@ -78,16 +78,16 @@ abstract class AbstractStore
      *
      * @throws \League\FactoryMuffin\Exceptions\SaveMethodNotFoundException
      *
-     * @return mixed
+     * @return bool
      */
-    abstract protected function save($model);
+    abstract protected function save(object $model): bool;
 
     /**
      * Return an array of models waiting to be saved.
      *
      * @return object[]
      */
-    public function pending()
+    public function pending(): array
     {
         return $this->pending;
     }
@@ -99,7 +99,7 @@ abstract class AbstractStore
      *
      * @return void
      */
-    public function markPending($model)
+    public function markPending(object $model): void
     {
         $id = spl_object_id($model);
 
@@ -113,7 +113,7 @@ abstract class AbstractStore
      *
      * @return bool
      */
-    public function isPending($model)
+    public function isPending(object $model): bool
     {
         return isset($this->pending[spl_object_id($model)]);
     }
@@ -123,7 +123,7 @@ abstract class AbstractStore
      *
      * @return object[]
      */
-    public function saved()
+    public function saved(): array
     {
         return $this->saved;
     }
@@ -135,7 +135,7 @@ abstract class AbstractStore
      *
      * @return void
      */
-    public function markSaved($model)
+    public function markSaved(object $model): void
     {
         $id = spl_object_id($model);
 
@@ -151,7 +151,7 @@ abstract class AbstractStore
      *
      * @return bool
      */
-    public function isSaved($model)
+    public function isSaved(object $model): bool
     {
         return isset($this->saved[spl_object_id($model)]);
     }
@@ -163,7 +163,7 @@ abstract class AbstractStore
      *
      * @return void
      */
-    public function deleteSaved()
+    public function deleteSaved(): void
     {
         $exceptions = [];
 
@@ -190,7 +190,7 @@ abstract class AbstractStore
      *
      * @throws \League\FactoryMuffin\Exceptions\DeleteMethodNotFoundException
      *
-     * @return mixed
+     * @return bool
      */
-    abstract protected function delete($model);
+    abstract protected function delete(object $model): bool;
 }

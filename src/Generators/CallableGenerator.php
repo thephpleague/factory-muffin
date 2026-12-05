@@ -38,14 +38,14 @@ class CallableGenerator implements GeneratorInterface
      *
      * @var object
      */
-    protected $model;
+    protected object $model;
 
     /**
      * The factory muffin instance.
      *
      * @var \League\FactoryMuffin\FactoryMuffin
      */
-    protected $factoryMuffin;
+    protected FactoryMuffin $factoryMuffin;
 
     /**
      * Create a new callable generator instance.
@@ -56,7 +56,7 @@ class CallableGenerator implements GeneratorInterface
      *
      * @return void
      */
-    public function __construct(callable $kind, $model, FactoryMuffin $factoryMuffin)
+    public function __construct(callable $kind, object $model, FactoryMuffin $factoryMuffin)
     {
         if ($kind instanceof Closure) {
             $kind = $kind->bindTo($factoryMuffin);

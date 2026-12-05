@@ -36,6 +36,15 @@ class SaveAndDeleteTest extends AbstractTestCase
         static::$fm->deleteSaved();
     }
 
+    public function testShouldCreateAndDeleteFluentModel()
+    {
+        $obj = static::$fm->create('ModelThatReturnsItselfStub');
+        $this->assertTrue(static::$store->isSaved($obj));
+
+        static::$fm->deleteSaved();
+        $this->assertFalse(static::$store->isSaved($obj));
+    }
+
     public function testShouldNotSave()
     {
         $obj = static::$fm->instance('ModelThatWillSaveStub');
@@ -262,6 +271,19 @@ class ModelThatWillSaveStub
     public function delete()
     {
         return true;
+    }
+}
+
+class ModelThatReturnsItselfStub
+{
+    public function save()
+    {
+        return $this;
+    }
+
+    public function delete()
+    {
+        return $this;
     }
 }
 

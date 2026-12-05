@@ -29,7 +29,7 @@ class DirectoryNotFoundException extends Exception
      *
      * @var string
      */
-    private $path;
+    private string $path;
 
     /**
      * Create a new directory not found exception instance.
@@ -39,7 +39,7 @@ class DirectoryNotFoundException extends Exception
      *
      * @return void
      */
-    public function __construct($path, $message = null)
+    public function __construct(string $path, ?string $message = null)
     {
         $this->path = $path;
 
@@ -55,7 +55,7 @@ class DirectoryNotFoundException extends Exception
      *
      * @return string
      */
-    public function getPath()
+    public function getPath(): string
     {
         return $this->path;
     }

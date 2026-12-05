@@ -38,21 +38,21 @@ class FactoryMuffin
      *
      * @var \League\FactoryMuffin\Definition[]
      */
-    private $definitions = [];
+    private array $definitions = [];
 
     /**
      * The store instance.
      *
      * @var \League\FactoryMuffin\Stores\StoreInterface
      */
-    protected $store;
+    protected StoreInterface $store;
 
     /**
      * The generator factory instance.
      *
      * @var \League\FactoryMuffin\Generators\GeneratorFactory
      */
-    protected $factory;
+    protected GeneratorFactory $factory;
 
     /**
      * Create a new factory muffin instance.
@@ -80,7 +80,7 @@ class FactoryMuffin
      *
      * @return object[]
      */
-    public function seed($times, $name, array $attr = [], $save = true)
+    public function seed(int $times, string $name, array $attr = [], bool $save = true): array
     {
         $seeds = [];
 
@@ -101,7 +101,7 @@ class FactoryMuffin
      *
      * @return object
      */
-    public function create($name, array $attr = [])
+    public function create(string $name, array $attr = []): object
     {
         $model = $this->make($name, $attr, true);
 
@@ -122,7 +122,7 @@ class FactoryMuffin
      *
      * @return bool
      */
-    protected function triggerCallback($model, $name)
+    protected function triggerCallback(object $model, string $name): bool
     {
         $callback = $this->getDefinition($name)->getCallback();
 
@@ -144,7 +144,7 @@ class FactoryMuffin
      *
      * @return object
      */
-    protected function make($name, array $attr, $save)
+    protected function make(string $name, array $attr, bool $save): object
     {
         $definition = $this->getDefinition($name);
         $model = $this->makeClass($definition->getClass(), $definition->getMaker());
@@ -173,7 +173,7 @@ class FactoryMuffin
      *
      * @return object
      */
-    protected function makeClass($class, ?callable $maker = null)
+    protected function makeClass(string $class, ?callable $maker = null): object
     {
         if (!class_exists($class)) {
             throw new ModelNotFoundException($class);
@@ -193,7 +193,7 @@ class FactoryMuffin
      *
      * @return bool
      */
-    public function isPendingOrSaved($model)
+    public function isPendingOrSaved(object $model): bool
     {
         return $this->store->isSaved($model) || $this->store->isPending($model);
     }
@@ -203,7 +203,7 @@ class FactoryMuffin
      *
      * @return \League\FactoryMuffin\FactoryMuffin
      */
-    public function deleteSaved()
+    public function deleteSaved(): self
     {
         $this->store->deleteSaved();
 
@@ -220,7 +220,7 @@ class FactoryMuffin
      *
      * @return object
      */
-    public function instance($name, array $attr = [])
+    public function instance(string $name, array $attr = []): object
     {
         $model = $this->make($name, $attr, false);
 
@@ -237,7 +237,7 @@ class FactoryMuffin
      *
      * @return void
      */
-    protected function generate($model, array $attr = [])
+    protected function generate(object $model, array $attr = []): void
     {
         foreach ($attr as $key => $kind) {
             $value = $this->factory->generate($kind, $model, $this);
@@ -258,7 +258,7 @@ class FactoryMuffin
      *
      * @return \League\FactoryMuffin\Definition[]
      */
-    public function getDefinitions()
+    public function getDefinitions(): array
     {
         return $this->definitions;
     }
@@ -272,7 +272,7 @@ class FactoryMuffin
      *
      * @return \League\FactoryMuffin\Definition
      */
-    public function getDefinition($name)
+    public function getDefinition(string $name): Definition
     {
         if (!isset($this->definitions[$name])) {
             throw new DefinitionNotFoundException($name);
@@ -293,7 +293,7 @@ class FactoryMuffin
      *
      * @return \League\FactoryMuffin\Definition
      */
-    public function define($name)
+    public function define(string $name): Definition
     {
         if (isset($this->definitions[$name])) {
             throw new DefinitionAlreadyDefinedException($name);
@@ -323,7 +323,7 @@ class FactoryMuffin
      *
      * @return \League\FactoryMuffin\FactoryMuffin
      */
-    public function loadFactories($paths)
+    public function loadFactories($paths): self
     {
         foreach ((array) $paths as $path) {
             $real = realpath($path);
@@ -352,7 +352,7 @@ class FactoryMuffin
      *
      * @return void
      */
-    private function loadDirectory($path)
+    private function loadDirectory(string $path): void
     {
         $directory = new RecursiveDirectoryIterator($path);
         $iterator = new RecursiveIteratorIterator($directory);
@@ -379,9 +379,9 @@ class FactoryMuffin
      *
      * @return string
      */
-    public static function camelize($str)
+    public static function camelize(string $str): string
     {
-        return preg_replace_callback('/_([a-z0-9])/', function ($c) {
+        return preg_replace_callback('/_([a-z0-9])/', function (array $c): string {
             return strtoupper($c[1]);
         }, $str);
     }

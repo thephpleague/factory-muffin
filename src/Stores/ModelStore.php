@@ -32,7 +32,7 @@ class ModelStore extends AbstractStore implements StoreInterface
      *
      * @return void
      */
-    public function __construct($saveMethod = null, $deleteMethod = null)
+    public function __construct(?string $saveMethod = null, ?string $deleteMethod = null)
     {
         $this->methods = [
             'save'   => $saveMethod ?? 'save',
@@ -47,9 +47,9 @@ class ModelStore extends AbstractStore implements StoreInterface
      *
      * @throws \League\FactoryMuffin\Exceptions\SaveMethodNotFoundException
      *
-     * @return mixed
+     * @return bool
      */
-    protected function save($model)
+    protected function save(object $model): bool
     {
         $method = $this->methods['save'];
 
@@ -57,7 +57,7 @@ class ModelStore extends AbstractStore implements StoreInterface
             throw new SaveMethodNotFoundException(get_class($model), $method);
         }
 
-        return $model->$method();
+        return (bool) $model->$method();
     }
 
     /**
@@ -67,9 +67,9 @@ class ModelStore extends AbstractStore implements StoreInterface
      *
      * @throws \League\FactoryMuffin\Exceptions\DeleteMethodNotFoundException
      *
-     * @return mixed
+     * @return bool
      */
-    protected function delete($model)
+    protected function delete(object $model): bool
     {
         $method = $this->methods['delete'];
 
@@ -77,6 +77,6 @@ class ModelStore extends AbstractStore implements StoreInterface
             throw new DeleteMethodNotFoundException(get_class($model), $method);
         }
 
-        return $model->$method();
+        return (bool) $model->$method();
     }
 }
