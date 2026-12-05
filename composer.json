@@ -22,7 +22,7 @@
         "doctrine/cache": "^1.4",
         "doctrine/orm": "^2.5",
         "illuminate/database": "5.0.* || 5.1.* || 5.5.* || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0",
-        "league/factory-muffin-faker": "^2.3",
+        "league/factory-muffin-faker": "^3.0@dev",
         "phpunit/phpunit": "^4.8.36 || ^5.7.27 || ^6.5.14 || ^7.5.20 || ^8.5.52 || ^9.6.34"
     },
     "replace": {
@@ -54,10 +54,5 @@
             "block-insecure": false
         },
         "preferred-install": "dist"
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-master": "3.3-dev"
-        }
     }
 }
