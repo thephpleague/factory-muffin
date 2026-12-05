@@ -78,6 +78,6 @@ class CallableGenerator implements GeneratorInterface
     {
         $saved = $this->factoryMuffin->isPendingOrSaved($this->model);
 
-        return call_user_func($this->kind, $this->model, $saved);
+        return ($this->kind)($this->model, $saved);
     }
 }

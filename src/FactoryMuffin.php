@@ -64,8 +64,8 @@ class FactoryMuffin
      */
     public function __construct(?StoreInterface $store = null, ?GeneratorFactory $factory = null)
     {
-        $this->store = $store ?: new ModelStore();
-        $this->factory = $factory ?: new GeneratorFactory();
+        $this->store = $store ?? new ModelStore();
+        $this->factory = $factory ?? new GeneratorFactory();
     }
 
     /**
@@ -129,7 +129,7 @@ class FactoryMuffin
         if ($callback) {
             $saved = $this->isPendingOrSaved($model);
 
-            return call_user_func($callback, $model, $saved) !== false;
+            return $callback($model, $saved) !== false;
         }
 
         return false;
@@ -180,7 +180,7 @@ class FactoryMuffin
         }
 
         if ($maker) {
-            return call_user_func($maker, $class);
+            return $maker($class);
         }
 
         return new $class();
@@ -300,8 +300,7 @@ class FactoryMuffin
         }
 
         if (strpos($name, ':') !== false) {
-            $group = current(explode(':', $name));
-            $class = str_replace($group.':', '', $name);
+            [$group, $class] = explode(':', $name, 2);
             $this->definitions[$name] = clone $this->getDefinition($class);
             $this->definitions[$name]->setGroup($group);
         } else {
