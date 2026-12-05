@@ -20,9 +20,6 @@ use League\FactoryMuffin\Stores\ModelStore;
 
 /**
  * This is save and delete test class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
  */
 class SaveAndDeleteTest extends AbstractTestCase
 {

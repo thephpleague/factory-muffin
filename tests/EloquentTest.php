@@ -17,8 +17,6 @@ use Illuminate\Database\Eloquent\Model as Eloquent;
 
 /**
  * This is eloquent test class.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class EloquentTest extends AbstractTestCase
 {

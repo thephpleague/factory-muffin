@@ -21,10 +21,6 @@ use League\FactoryMuffin\Exceptions\SaveFailedException;
 
 /**
  * This is the model store class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
- * @author Anderson Ribeiro e Silva <dimrsilva@gmail.com>
  */
 abstract class AbstractStore implements StoreInterface
 {

@@ -21,8 +21,6 @@ use Exception;
  *
  * This is thrown if you try to load model definitions from a directory that
  * doesn't exit.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class DirectoryNotFoundException extends Exception
 {

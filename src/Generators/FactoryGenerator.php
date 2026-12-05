@@ -20,10 +20,6 @@ namespace League\FactoryMuffin\Generators;
  * The factory generator can be useful for setting up relationships between
  * models. The factory generator will return the model id of the model you ask
  * it to generate.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
- * @author Michael Bodnarchuk <davert@codeception.com>
  */
 class FactoryGenerator extends EntityGenerator
 {

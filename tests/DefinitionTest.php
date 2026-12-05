@@ -20,9 +20,6 @@ use League\FactoryMuffin\Faker\Facade as Faker;
 
 /**
  * This is definition test class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
  */
 class DefinitionTest extends AbstractTestCase
 {

@@ -20,8 +20,6 @@ namespace League\FactoryMuffin\Exceptions;
  * This is thrown when the save method of a model does not equal true in a
  * loose comparison. This class extends ModelException, so you may want to try
  * to catch that exception instead, if you want to be more general.
- *
- * @author Graham Campbell <graham@alt-three.com>
  */
 class SaveFailedException extends ModelException
 {

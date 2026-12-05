@@ -21,10 +21,6 @@ use League\FactoryMuffin\FactoryMuffin;
  *
  * The entity generator can be useful for setting up relationships between
  * models. The entity generator will create and return the generated model.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
- * @author Michael Bodnarchuk <davert@codeception.com>
  */
 class EntityGenerator implements GeneratorInterface, PrefixInterface
 {

@@ -21,9 +21,6 @@ use League\FactoryMuffin\Stores\RepositoryStore;
 
 /**
  * This is doctrine test class.
- *
- * @author Michael Bodnarchuk <davert@codeception.com>
- * @author Graham Campbell <graham@alt-three.com>
  */
 class DoctrineTest extends AbstractTestCase
 {

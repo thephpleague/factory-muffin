@@ -22,9 +22,6 @@ use League\FactoryMuffin\Exceptions\SaveMethodNotFoundException;
 
 /**
  * This is the repository store class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Michael Bodnarchuk <davert@codeception.com>
  */
 class RepositoryStore extends AbstractStore
 {

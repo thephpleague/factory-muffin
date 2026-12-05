@@ -20,9 +20,6 @@ namespace League\FactoryMuffin\Exceptions;
  * This is thrown when we try to create an object, but the model class defined
  * was not found. This class extends ModelException, so you may want to try to
  * catch that exception instead, if you want to be more general.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
  */
 class ModelNotFoundException extends ModelException
 {

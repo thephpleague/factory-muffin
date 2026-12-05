@@ -22,9 +22,6 @@ use League\FactoryMuffin\FactoryMuffin;
  *
  * The callable generator can be used if you want a more custom solution.
  * Whatever you return from the callable you write will be set as the attribute.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
  */
 class CallableGenerator implements GeneratorInterface
 {

@@ -27,11 +27,6 @@ use RegexIterator;
 
 /**
  * This is the factory muffin class.
- *
- * @author Graham Campbell <graham@alt-three.com>
- * @author Scott Robertson <scottymeuk@gmail.com>
- * @author Patrick McCarren <patrick@mmsc.io>
- * @author Zizaco <zizaco@gmail.com>
  */
 class FactoryMuffin
 {
